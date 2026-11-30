@@ -151,9 +151,7 @@ export default function About() {
             <div className="pointer-events-none absolute -bottom-10 -right-10 w-48 h-48 rounded-full blur-3xl opacity-25"
               style={{ background: 'var(--accent-light)' }} />
             <p className="text-sm text-white/85 leading-relaxed relative">
-              Forecasts come from LightGBM (gradient-boosted trees) — one model per crop and horizon, 12 in total —
-              chosen after being validated against tree-ensemble alternatives (XGBoost, CatBoost, Random Forest) and
-              deep-learning baselines (LSTM, Transformer) on the same data. The what-if simulator's isolated feature
+              Forecasts come from LightGBM (gradient-boosted trees) — one model per crop and horizon, 12 in total. The what-if simulator's isolated feature
               effects are computed strictly from the trained model for a given
               scenario — not from free-form commentary. Where the data or the model is genuinely uncertain (a stale
               market feed, a thin-data region, a scenario the model has little training signal for), the dashboard
