@@ -40,7 +40,7 @@ export function predict_potato_13w(input) {
                                 } else {
                                     if (input[34] > 3944.5000000000005) {
                                         if (input[7] > 6.793262274565484) {
-                                            if (input[32] > 2.65097337025435) {
+                                            if (input[32] > 2.650973370254349) {
                                                 var0 = 7.004725040921847;
                                             } else {
                                                 if (input[2] > 7.5031280519281855) {
@@ -68,7 +68,7 @@ export function predict_potato_13w(input) {
                                 }
                             }
                         } else {
-                            if (input[12] > 0.03409267111410185) {
+                            if (input[12] > 0.034092671114122085) {
                                 var0 = 6.982342627509135;
                             } else {
                                 if (input[76] > 331.90000000000003) {
@@ -391,7 +391,7 @@ export function predict_potato_13w(input) {
                             } else {
                                 if (input[35] > 1579.5500000000002) {
                                     if (input[16] > 0.29696027566504674) {
-                                        if (input[32] > 3.1498171022123533) {
+                                        if (input[32] > 3.149817102212353) {
                                             if (input[35] > 3103.8000000000006) {
                                                 var0 = 6.986157000545848;
                                             } else {
@@ -472,7 +472,7 @@ export function predict_potato_13w(input) {
                 }
             } else {
                 if (input[64] > 0.5387426250888191) {
-                    if (input[11] > 6.447002220175002) {
+                    if (input[11] > 6.447002220175003) {
                         if (input[23] > 0.000000000000000000000000000000000010000000180025095) {
                             if (input[7] > 6.281060370762815) {
                                 var0 = 6.972119609875489;
