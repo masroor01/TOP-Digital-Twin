@@ -4,7 +4,10 @@
 
 # Patent/IPR draft documents — kept local only, deliberately not pushed to
 # the public GitHub repo since they cover unfiled IP (see 2026-08-12 session).
-docs/
+# Exception (2026-12-02): pre-specified analysis protocols are tracked, so that each has a
+# public, dated record; they contain no IP material.
+docs/*
+!docs/*PROTOCOL*.md
 
 # CatBoost's per-run training log directory (Script 15b) — regenerated
 # every run, not a real output (see table_tree_model_comparison*.csv instead)

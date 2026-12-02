@@ -178,6 +178,13 @@ def impute_price_gaps(agg: pd.DataFrame, grid_end: pd.Timestamp) -> pd.DataFrame
     # imputed==1 rows first -- otherwise a "past" feature value can
     # actually encode information from a later week (look-ahead leakage).
     # imputed_method=='linear' identifies exactly these rows.
+    # Status (audit 2026-11-10): Script 15 and everything built on it (23,
+    # 70, 71, 73) do NOT filter -- lags, rolling features and targets use
+    # this filled panel, and Stage 2's monthly median below is taken over
+    # all years, later ones included. Measured, not fixed: scoring only
+    # rows with a real price at origin and target moves skill by at most
+    # 1.3 points in any cell (Script 94, table_observed_only_scoring.csv).
+    # Changing the panel would change the frozen forward test's inputs.
     full[price_col] = (
         full.groupby('market_id')[price_col]
             .transform(lambda x: x.interpolate(method='linear', limit=2, limit_area='inside'))
