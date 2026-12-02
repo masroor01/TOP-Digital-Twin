@@ -172,3 +172,20 @@ the Directorate of Marketing and Inspection for bulk access.
 
 ### Partial weeks are dropped (2026-11-10)
 `portal_reports.build_scrape` keeps only complete Monday-Sunday weeks: if the newest date in a report is not a Sunday, the rows of that last, incomplete week are dropped and logged (`partial final week dropped: N rows ...`). The weekly panel sums arrivals per week, so a part week would understate arrivals and start the forecast from a thin sample (on 2026-11-06 the dashboard's arrival lag 1 was a sixth of lag 2 for this reason). The dropped rows are not lost: the next report holds them. A report that holds no complete week stops that crop with a message and leaves the trusted file untouched. Override for a one-off with `--keep-partial-week` on the command line.
+
+### One command after the download (2026-11-30, `submit_reports.py`)
+Download the three combined "Daily Price Arrival Report" files (tomato, onion, potato; a person solves the captcha) and leave them in the Downloads folder, under any names. Then, from the repository root:
+
+```powershell
+python scripts/weekly_refresh/submit_reports.py
+```
+
+checks them (complete weeks, at most 14 days old, potato states, and the same validation gate as the cloud job against the local trusted files), and
+
+```powershell
+python scripts/weekly_refresh/submit_reports.py --upload --run
+```
+
+copies those that pass to `portal_reports/<crop>/` on Drive and, if all three passed, starts the workflow. It needs a working local rclone remote `gdrive` (`rclone config reconnect gdrive:` only renews an expired sign-in; for an `invalid_client` error run `rclone config`, edit `gdrive`, enter a valid client_id/client_secret or leave both empty, and re-authorise; uploading through the Drive web page is the alternative) and the GitHub CLI. It does not contact the portal.
+
+**Alternatives checked 2026-11-30, none usable for the weekly refresh:** the portal data API still answers `TOKEN_OR_CAPTCHA_REQUIRED`; CEDA (Ashoka University) offers a keyed API over Agmarknet prices and quantities, but its public site showed data only up to 30 October 2025; data.gov.in holds only the current day and no arrivals (above). An access token requested from the Directorate of Marketing and Inspection would be the route to full automation.
