@@ -12,9 +12,12 @@ Modes
   score     (run after each weekly refresh) log calibrated probabilities for every onion market at every origin week >= FIRST_ORIGIN whose
             outcome is NOT yet observable (origin + h > latest price week).  Append-only; existing keys are never overwritten.
   status    progress toward the pre-specified evaluation.
-  evaluate  single pre-specified analysis once 26 origin weeks have matured at h = 13; otherwise prints progress only.
+  evaluate  single pre-specified analysis once the 26 calendar origin weeks have matured at h = 13; otherwise prints progress only.
+            Amendment 2 (2026-12-02): outcomes use real trades only (imputed == 0 at origin and at origin + h); the 26 origin weeks are
+            fixed calendar Mondays from the first origin (a week never logged is missing, not replaced).
+  lock-inputs  write input_lock.json once (feature means of a fixed past week); score then checks the inputs against it every run.
 
-Usage: python scripts/73_Forward_Test_Onion.py <freeze|score|status|evaluate>
+Usage: python scripts/73_Forward_Test_Onion.py <freeze|score|status|evaluate|lock-inputs>
 """
 import os, sys, io, json, hashlib, subprocess, importlib.util, datetime, shutil
 import numpy as np
@@ -29,7 +32,7 @@ MODELS = os.path.join(D, 'frozen_models')
 MANIFEST = os.path.join(D, 'freeze_manifest.json')
 LOG = os.path.join(D, 'forecast_log.csv')
 RESULTS = os.path.join(BASE, 'Model_Output', 'table_forward_test_onion_results.csv')
-PANEL = os.path.join(BASE, 'data', 'agmarknet_weekly', 'top_weekly_panel.csv')
+PANEL = os.path.join(BASE, 'data', 'agmarknet_weekly', 'onion_weekly_panel.csv')   # outcomes: the tracked onion panel (the combined file is untracked and can be stale)
 FIRST_ORIGIN_V1 = pd.Timestamp('2026-07-13')   # first freeze (2026-10-08), superseded by amendment 1 (2026-11-02); the live value is read from the manifest
 
 
@@ -44,6 +47,9 @@ HORIZONS = [4, 13, 26]; SEEDS = [42, 43, 44, 45, 46]
 UP, DN = 0.30, -0.25
 ALARM_P = 0.20; CL = 0.2; REQUIRED_WEEKS = 26; BLOCK = 4; NBOOT = 5000; SEED = 20261008
 CROP = 'onion'
+# Amendment 2 (2026-12-02): inputs of a fixed past week are locked and re-checked at every scoring
+INPUT_LOCK = os.path.join(D, 'input_lock.json'); INPUT_CHECKS = os.path.join(D, 'input_checks.csv')
+INPUT_CHECK_WEEK = pd.Timestamp('2026-03-02')
 
 
 def s71():
@@ -52,6 +58,7 @@ def s71():
 
 
 def features():
+    os.environ['TWIN_MACRO_LAG'] = 'none'   # the frozen specification's macro join (amendment 2); a later default must not reach these models
     m = s71(); g = m.load_features()
     df, price_cols, layer_cols = m.add_event_features(g['feat'][CROP])
     FS = g['MODEL_FEATURE_SETS']
@@ -125,10 +132,41 @@ def load_frozen():
     return man
 
 
+def input_fingerprint(df, sets):
+    """Column means of both feature sets at the fixed check week: a change means the inputs to the frozen models changed."""
+    rows = df[df['week_start'] == INPUT_CHECK_WEEK]
+    cols = list(dict.fromkeys(sets['M0E'] + sets['LAY']))
+    return dict(week=str(INPUT_CHECK_WEEK.date()), n_rows=int(len(rows)), means={c: round(float(rows[c].fillna(0).mean()), 6) for c in cols})
+
+
+def check_inputs(df, sets, data_through):
+    """Amendment 2: compare today's inputs with the lock written on 2026-12-02; append the outcome to input_checks.csv (never aborts)."""
+    if not os.path.exists(INPUT_LOCK):
+        print('[73] no input lock; skipping the input check'); return
+    lock = json.load(open(INPUT_LOCK)); now = input_fingerprint(df, sets)
+    changed = [c for c, v in lock['means'].items() if not np.isclose(now['means'].get(c, np.nan), v, rtol=1e-5, atol=1e-6)]
+    ok = not changed and now['n_rows'] == lock['n_rows']
+    pd.DataFrame([dict(checked_at_utc=datetime.datetime.utcnow().isoformat() + 'Z', data_through=str(data_through.date()), code_commit=git_commit(),
+                       check_week=lock['week'], n_rows_lock=lock['n_rows'], n_rows_now=now['n_rows'], inputs_unchanged=ok, changed_columns=' '.join(changed))]
+                 ).to_csv(INPUT_CHECKS, mode='a', header=not os.path.exists(INPUT_CHECKS), index=False)
+    print('[73] input check (week %s): %s' % (lock['week'], 'unchanged' if ok else 'WARNING: inputs differ from the lock: rows %d vs %d; columns %s'
+                                                % (now['n_rows'], lock['n_rows'], changed or 'none')))
+
+
+def lock_inputs():
+    """Write the input lock once (amendment 2). Refuses to overwrite."""
+    if os.path.exists(INPUT_LOCK):
+        print('[73] input lock exists (%s); refusing to overwrite' % INPUT_LOCK); return
+    m, df, sets = features()
+    json.dump(dict(written_at_utc=datetime.datetime.utcnow().isoformat() + 'Z', code_commit=git_commit(), **input_fingerprint(df, sets)), open(INPUT_LOCK, 'w'), indent=1)
+    print('[73] input lock written for week %s' % INPUT_CHECK_WEEK.date())
+
+
 def score():
     man = load_frozen()
     m, df, sets = features()
     data_through = df['week_start'].max()
+    check_inputs(df, sets, data_through)
     old = pd.read_csv(LOG, parse_dates=['origin_week']) if os.path.exists(LOG) else pd.DataFrame(columns=['origin_week', 'h'])
     done = set(zip(old['origin_week'], old['h']))
     new_rows = []
@@ -162,9 +200,15 @@ def matured(h, data_through):
 
 
 def panel():
-    p = pd.read_csv(PANEL, parse_dates=['week_start'], usecols=['crop', 'market_id', 'week_start', 'modal_price_weighted'])
-    p = p[p.crop == CROP].set_index(['market_id', 'week_start'])['modal_price_weighted']
-    return p
+    """Onion prices from the panel at evaluation time; amendment 2: only real trades (imputed == 0) count, filled weeks are NaN."""
+    p = pd.read_csv(PANEL, parse_dates=['week_start'], usecols=['crop', 'market_id', 'week_start', 'modal_price_weighted', 'imputed'])
+    p = p[p.crop == CROP].set_index(['market_id', 'week_start'])
+    return p['modal_price_weighted'].where(p['imputed'] == 0)
+
+
+def calendar_origins():
+    """Amendment 2: the primary analysis uses exactly these 26 Mondays; a week never logged is missing, not replaced by a later week."""
+    return [first_origin() + pd.Timedelta(weeks=k) for k in range(REQUIRED_WEEKS)]
 
 
 def status():
@@ -178,8 +222,11 @@ def status():
     for h in HORIZONS:
         mat = matured(h, dt)
         print('h=%2d: %d origin weeks logged, %d matured (data through %s)' % (h, lg[lg.h == h].origin_week.nunique(), mat.origin_week.nunique(), dt.date()))
-    final_origin = first_origin() + pd.Timedelta(weeks=REQUIRED_WEEKS - 1); ready = final_origin + pd.Timedelta(weeks=13)
-    print('primary evaluation (h = 13) needs %d matured origin weeks: last origin %s, evaluable from %s' % (REQUIRED_WEEKS, final_origin.date(), ready.date()))
+    cal = calendar_origins(); logged = set(lg[lg.h == 13].origin_week)
+    missing = [w.date() for w in cal if w <= dt and w not in logged]
+    print('primary calendar: %d of the %d origin weeks to date logged at h = 13; missed: %s' % (sum(w in logged for w in cal), sum(w <= dt for w in cal), missing or 'none'))
+    final_origin = cal[-1]; ready = final_origin + pd.Timedelta(weeks=13)
+    print('primary evaluation (h = 13): origins %s to %s, evaluable from %s' % (cal[0].date(), final_origin.date(), ready.date()))
 
 
 def value(c, cl):
@@ -191,17 +238,23 @@ def value(c, cl):
 def evaluate():
     p = panel(); dt = p.index.get_level_values(1).max()
     rng = np.random.default_rng(SEED); res = []
+    cal = calendar_origins()
     for h in HORIZONS:
         mat = matured(h, dt)
-        weeks_all = sorted(mat.origin_week.unique())
         final = (h == 13)
-        if len(weeks_all) < (REQUIRED_WEEKS if final else 1):
-            print('h=%d: %d matured origin weeks; primary analysis (h = 13) not yet evaluable (%d required).' % (h, len(weeks_all), REQUIRED_WEEKS)); continue
-        weeks = weeks_all[:REQUIRED_WEEKS] if final else weeks_all
-        mat = mat[mat.origin_week.isin(weeks)].copy()
+        if final:
+            if cal[-1] + pd.Timedelta(weeks=h) > dt:
+                print('h=13: primary analysis not yet evaluable (last calendar origin %s matures %s; data through %s).'
+                      % (cal[-1].date(), (cal[-1] + pd.Timedelta(weeks=h)).date(), dt.date())); continue
+            weeks = sorted(w for w in mat.origin_week.unique() if pd.Timestamp(w) in set(cal))
+        else:
+            weeks = sorted(mat.origin_week.unique())
+        if not weeks:
+            continue
+        mat = mat[mat.origin_week.isin(weeks)].copy(); n_logged = len(mat)
         p0 = p.reindex(pd.MultiIndex.from_arrays([mat.market_id, mat.origin_week])).to_numpy()
         p1 = p.reindex(pd.MultiIndex.from_arrays([mat.market_id, mat.origin_week + pd.Timedelta(weeks=h)])).to_numpy()
-        mat['ret'] = p1 / p0 - 1; mat = mat.dropna(subset=['ret'])
+        mat['ret'] = p1 / p0 - 1; mat = mat.dropna(subset=['ret'])   # drops pairs without a real trade at either end
         widx = np.searchsorted(np.array(weeks, dtype='datetime64[ns]'), mat.origin_week.to_numpy()); W = len(weeks)
         for side in ('spike', 'crash'):
             e = (mat['ret'] >= UP).to_numpy() if side == 'spike' else (mat['ret'] <= DN).to_numpy()
@@ -215,7 +268,8 @@ def evaluate():
                 sel = ((rng.integers(0, W, size=nb)[:, None] + np.arange(BLOCK)[None, :]) % W).ravel()[:W]
                 diffs[b] = value(cm['LAY'][sel].sum(axis=0), CL) - value(cm['M0E'][sel].sum(axis=0), CL)
             lo, hi = np.nanpercentile(diffs, [5, 95])
-            res.append(dict(horizon_weeks=h, side=side, origin_weeks=W, n=len(mat), base_rate=float(e.mean()), V_LAY=vobs['LAY'], V_M0E=vobs['M0E'], diff=vobs['LAY'] - vobs['M0E'], ci90_lo=lo, ci90_hi=hi, ci_above_zero=bool(lo > 0), primary=final))
+            res.append(dict(horizon_weeks=h, side=side, origin_weeks=W, calendar_weeks=REQUIRED_WEEKS if final else np.nan, n_logged=n_logged,
+                            n=len(mat), n_dropped_not_real=n_logged - len(mat), boot_undefined=int(np.isnan(diffs).sum()), base_rate=float(e.mean()), V_LAY=vobs['LAY'], V_M0E=vobs['M0E'], diff=vobs['LAY'] - vobs['M0E'], ci90_lo=lo, ci90_hi=hi, ci_above_zero=bool(lo > 0), primary=final))
     if not res: return
     R = pd.DataFrame(res); R.round(4).to_csv(RESULTS, index=False)
     print(R.round(3).to_string(index=False))
@@ -229,4 +283,4 @@ if __name__ == '__main__':
     if mode == 'freeze':
         freeze(amend_reason=sys.argv[3] if len(sys.argv) > 3 and sys.argv[2] == '--amend' else None)
     else:
-        {'score': score, 'status': status, 'evaluate': evaluate}[mode]()
+        {'score': score, 'status': status, 'evaluate': evaluate, 'lock-inputs': lock_inputs}[mode]()

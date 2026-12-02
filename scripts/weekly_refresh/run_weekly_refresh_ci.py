@@ -380,8 +380,9 @@ files_to_add = [
     "web/backend/src/models/potato_13w.js", "web/backend/src/models/potato_26w.js",
 ]
 # the forward-test log exists only once the first origin week has been scored; adding a missing path would abort the commit
-if (REPO_ROOT / "Model_Output" / "forward_test_onion" / "forecast_log.csv").exists():
-    files_to_add.append("Model_Output/forward_test_onion/forecast_log.csv")
+for f in ("forecast_log.csv", "input_checks.csv"):   # input_checks.csv: amendment 2's weekly check of the frozen models' inputs
+    if (REPO_ROOT / "Model_Output" / "forward_test_onion" / f).exists():
+        files_to_add.append(f"Model_Output/forward_test_onion/{f}")
 proc = subprocess.run(["git", "add", *files_to_add], cwd=REPO_ROOT,
                        stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
 _log_fh.write(proc.stdout)
