@@ -191,9 +191,9 @@ export const FEATURE_INFO = {
 
   // ── Macro (M2) ───────────────────────────────────────────────────────
   agri_wages_rs_day: {
-    label: 'National Agri. Daily Wage (Rs)',
-    help: "CMIE's all-India average agricultural daily wage — a national labour-cost benchmark distinct from the state-specific wage figures below.",
-    mechanism: 'Higher farm labour costs raise the cost of producing and harvesting the crop, which tends to push prices {dir}.',
+    label: 'Rural Daily Wage, All Occupations — Men (Rs)',
+    help: "All-India average daily wage of men in rural India across all occupations (Labour Bureau via CMIE) — a general rural labour-cost benchmark, not the agricultural-occupations series (the column name agri_wages_rs_day is historical).",
+    mechanism: 'Higher rural labour costs raise the cost of producing and harvesting the crop, which tends to push prices {dir}.',
   },
   bank_credit_agri_cr: {
     label: 'Bank Credit to Agriculture (Rs Cr)',
@@ -221,9 +221,9 @@ export const FEATURE_INFO = {
     mechanism: 'Higher imports add to domestic supply, tending to push prices {dir}.',
   },
   iip_food_proc: {
-    label: 'Food Processing IIP',
-    help: 'Index of Industrial Production for food processing (CMIE) — a proxy for processing-sector demand (e.g. tomato going into paste/ketchup) pulling on the same raw supply as fresh markets.',
-    mechanism: 'Higher processing-sector activity competes with fresh markets for the same raw crop, tending to push prices {dir}.',
+    label: 'Manufacturing IIP (overall)',
+    help: 'Index of Industrial Production for manufacturing as a whole (CMIE) — a general industrial-activity signal, not the food-products sub-index (the column name iip_food_proc is historical).',
+    mechanism: 'Stronger manufacturing activity signals stronger demand and costs across the economy, which the model links to prices moving {dir}.',
   },
   lpg_nonsub_4city_rs_cyl: {
     label: 'LPG Price, 4-City Avg (Rs/cyl)',
