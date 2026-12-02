@@ -160,3 +160,8 @@ Model_Output/_event_runs/
 # the superseded version-1 models stay local
 Model_Output/forward_test_onion/superseded_*/frozen_models/
 Model_Output/lever_responsiveness/_runs/
+
+# Raw CMIE Economic Outlook exports (subscription data) -- kept local, not in the public repository (untracked 2026-12-02;
+# earlier copies remain in git history). Scripts 10/10b read them locally; CI uses only the derived CSVs.
+data/cmie_macro/*.xlsx
+data/ppac_macro/cmie_fuel_prices_all_metros.xlsx
