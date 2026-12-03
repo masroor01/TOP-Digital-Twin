@@ -162,13 +162,17 @@ with open(os.path.join(MODEL_DIR, 'feature_columns.json'), encoding='utf-8') as 
 reference = pd.read_csv(os.path.join(MODEL_DIR, 'reference_rows.csv'), parse_dates=['week_start'])
 HORIZONS = [1, 4, 13, 26]
 
+from prod_target import load_target_modes, restore_log_price
+TARGET_MODES = load_target_modes(MODEL_DIR)
+
 def predict(crop, h, feature_row, models_cache={}):
     key = (crop, h)
     if key not in models_cache:
         models_cache[key] = joblib.load(os.path.join(MODEL_DIR, f'{crop}_{h}w.joblib'))
     cols = feature_columns[f'{crop}_{h}w']
     X = pd.DataFrame([{c: feature_row.get(c, 0) for c in cols}])
-    return float(np.expm1(models_cache[key].predict(X)[0]))
+    raw = models_cache[key].predict(X)
+    return float(np.expm1(restore_log_price(TARGET_MODES, f'{crop}_{h}w', raw, X)[0]))
 
 fig, axes = plt.subplots(1, 3, figsize=(16, 4.5))
 for ax, crop in zip(axes, CROPS):

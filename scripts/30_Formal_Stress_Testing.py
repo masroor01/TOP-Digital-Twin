@@ -99,6 +99,8 @@ if not os.path.exists(MODEL_DIR):
 with open(os.path.join(MODEL_DIR, 'feature_columns.json'), encoding='utf-8') as f:
     feature_columns = json.load(f)
 reference = pd.read_csv(os.path.join(MODEL_DIR, 'reference_rows.csv'))
+from prod_target import load_target_modes, restore_log_price
+TARGET_MODES = load_target_modes(MODEL_DIR)
 
 models = {}
 for crop in CROPS:
@@ -120,7 +122,7 @@ def predict_batch(crop, h, overrides):
         if col in sub.columns:
             sub[col] = val
     X = sub.reindex(columns=cols, fill_value=0)
-    log_pred = models[(crop, h)].predict(X)
+    log_pred = restore_log_price(TARGET_MODES, f'{crop}_{h}w', models[(crop, h)].predict(X), X)
     return np.expm1(log_pred)
 
 
@@ -128,7 +130,7 @@ def baseline_batch(crop, h):
     cols = feature_columns[f'{crop}_{h}w']
     sub = reference[reference['crop'] == crop]
     X = sub.reindex(columns=cols, fill_value=0)
-    log_pred = models[(crop, h)].predict(X)
+    log_pred = restore_log_price(TARGET_MODES, f'{crop}_{h}w', models[(crop, h)].predict(X), X)
     return np.expm1(log_pred)
 
 
@@ -260,7 +262,7 @@ for crop in CROPS:
                 if col in sub.columns:
                     sub[col] = val
             X = sub.reindex(columns=cols, fill_value=0).apply(pd.to_numeric, errors='coerce').fillna(0)
-            shocked_prices = np.expm1(models[(crop, h)].predict(X))
+            shocked_prices = np.expm1(restore_log_price(TARGET_MODES, f'{crop}_{h}w', models[(crop, h)].predict(X), X))
 
             pct_change = (shocked_prices - baseline_prices) / baseline_prices * 100
             rows.append({

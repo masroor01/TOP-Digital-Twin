@@ -70,6 +70,18 @@ SEED     = 42
 VAL_WEEKS = 26   # held-out tail for early-stopping tree-count selection
 HISTORY_WEEKS = 104   # 2 years of actual price kept per market, for the dashboard's line chart
 
+# CHANGE-TARGET MODELS (2026-12-03). These (crop, horizon) pairs predict the
+# log CHANGE from the origin-week price (target - log_price) instead of the
+# level. With the level target their early stopping on the 26-week validation
+# tail kept 1-10 trees (the tail is a level regime shift: potato prices fell,
+# onion rose; trees cannot extrapolate a level), and in a 5-fold rolling-origin
+# test they scored -73.6 / -33.7 (potato 13w/26w) and +1.2 (onion 13w) skill vs
+# no-change. The change target scored +2.8 / +17.4 / +7.9 (and onion 26w
+# +15.7 -> +25.1). Other pairs are left on the level target: not tested for
+# this change, so not changed. Mode of every model is saved to target_modes.json
+# and consumers add log_price back via scripts/prod_target.py.
+DELTA_MODELS = {('potato', 13), ('potato', 26), ('onion', 13), ('onion', 26)}
+
 LGBM_PARAMS = dict(
     objective='regression', metric='rmse', n_estimators=1000,
     learning_rate=0.05, num_leaves=127, max_depth=-1,
@@ -299,6 +311,7 @@ print(f'  M6 feature list: {len(M6_FEATS)} candidate columns')
 print('\n[3] Training production models (M6, full history) ...\n')
 
 feature_columns = {}
+target_modes = {}
 reference_rows = []
 history_rows = []
 staleness = {}
@@ -311,7 +324,13 @@ for crop in CROPS:
         df_h = df_crop.copy()
         df_h['target'] = df_h.groupby('market_id')['log_price'].shift(-h)
         required = ['target', 'price_lag_1']
+        delta_mode = (crop, h) in DELTA_MODELS
+        if delta_mode:
+            # change target needs the origin-week price on every training row
+            required.append('log_price')
         df_h = df_h.dropna(subset=[c for c in required if c in df_h.columns])
+        if delta_mode:
+            df_h['target'] = df_h['target'] - df_h['log_price']
 
         max_date = df_h['week_start'].max()
         val_cutoff = max_date - pd.Timedelta(weeks=VAL_WEEKS)
@@ -352,8 +371,9 @@ for crop in CROPS:
         model_path = os.path.join(OUT_DIR, f'{crop}_{h}w.joblib')
         joblib.dump(final_model, model_path)
         feature_columns[f'{crop}_{h}w'] = fcols
+        target_modes[f'{crop}_{h}w'] = 'delta' if delta_mode else 'level'
 
-        print(f'  {crop:7s} h={h:>2}w | trees={best_iter:>4} (from val) | '
+        print(f'  {crop:7s} h={h:>2}w [{"delta" if delta_mode else "level":5s}] | trees={best_iter:>4} (from val) | '
               f'refit on {len(df_h):,} rows | saved {os.path.basename(model_path)}')
 
     # Reference rows: latest available feature vector per market, for the
@@ -527,6 +547,11 @@ fcols_path = os.path.join(OUT_DIR, 'feature_columns.json')
 with open(fcols_path, 'w', encoding='utf-8') as f:
     json.dump(feature_columns, f, indent=2)
 print(f'  Saved: {fcols_path}')
+
+modes_path = os.path.join(OUT_DIR, 'target_modes.json')
+with open(modes_path, 'w', encoding='utf-8') as f:
+    json.dump(target_modes, f, indent=2)
+print(f'  Saved: {modes_path}')
 
 ref_df = pd.concat(reference_rows, ignore_index=True)
 # log_price isn't an M6 feature (it's the target's source column) but the

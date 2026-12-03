@@ -26,6 +26,7 @@ import numpy as np
 import pandas as pd
 import joblib
 from scipy.stats import binomtest
+from prod_target import restore_log_price
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(BASE, 'Model_Output')
@@ -67,6 +68,10 @@ def main():
                 ref = pd.read_csv(io.StringIO(git('show', f'{sha}:{MD}/reference_rows.csv')))
             except RuntimeError:
                 continue
+            try:   # models committed before 2026-12-03 have no target_modes.json -> all 'level'
+                modes_at_sha = json.loads(git('show', f'{sha}:{MD}/target_modes.json'))
+            except RuntimeError:
+                modes_at_sha = {}
             if 'market_id' not in ref.columns:
                 continue
             ref['week_start'] = pd.to_datetime(ref['week_start']); ref['market_id'] = ref['market_id'].astype(float)
@@ -87,7 +92,7 @@ def main():
                     if not cols:
                         continue
                     X = pd.DataFrame([{c: row.get(c, 0) for c in cols} for _, row in r.iterrows()])
-                    pred = np.expm1(model.predict(X))
+                    pred = np.expm1(restore_log_price(modes_at_sha, key, model.predict(X), X))
                     d = r[['crop', 'market_id', 'market', 'state', 'week_start', 'last_observed_price', 'sufficient_history', 'stale_reference']].copy()
                     d = d.rename(columns={'week_start': 'origin_week'})
                     d['horizon_weeks'] = h; d['forecast_price'] = pred; d['commit'] = sha; d['commit_date'] = day

@@ -23,6 +23,7 @@ Run:
 """
 import os
 import json
+import sys
 import joblib
 import numpy as np
 import pandas as pd
@@ -35,6 +36,9 @@ MODEL_DIR = os.path.join(BASE, 'Model_Output', 'production_models')
 CROPS = ['tomato', 'onion', 'potato']
 HORIZONS = [1, 4, 13, 26]
 
+sys.path.insert(0, os.path.join(BASE, 'scripts'))
+from prod_target import load_target_modes, restore_log_price  # noqa: E402
+
 app = FastAPI(title='TOP Digital Twin Inference Service')
 app.add_middleware(
     CORSMiddleware,
@@ -45,6 +49,7 @@ app.add_middleware(
 
 _models = {}
 _feature_columns = {}
+_target_modes = {}
 
 
 @app.on_event('startup')
@@ -58,6 +63,7 @@ def load_artifacts():
                 _models[(crop, h)] = joblib.load(path)
     with open(os.path.join(MODEL_DIR, 'feature_columns.json'), encoding='utf-8') as f:
         _feature_columns.update(json.load(f))
+    _target_modes.update(load_target_modes(MODEL_DIR))
     print(f'[inference] Loaded {len(_models)} models, {len(_feature_columns)} feature-column specs.')
 
 
@@ -103,7 +109,8 @@ def _predict_one(crop: str, horizon: int, features: dict) -> float:
     X = pd.DataFrame([row])
     for c in X.columns:
         X[c] = pd.to_numeric(X[c], errors='coerce')
-    log_pred = _models[key].predict(X)[0]
+    raw = _models[key].predict(X)
+    log_pred = restore_log_price(_target_modes, cols_key, raw, X)[0]
     return float(np.expm1(log_pred))
 
 
