@@ -9,6 +9,7 @@ import MultiMarketTab from '../components/tabs/MultiMarketTab';
 import AuditTab from '../components/tabs/AuditTab';
 import ValidationTab from '../components/tabs/ValidationTab';
 import FeatureImportanceTab from '../components/tabs/FeatureImportanceTab';
+import ModelComparison from '../components/ModelComparison';
 import { Spinner, Alert } from '../components/ui';
 import { api } from '../lib/api';
 import { HORIZONS } from '../lib/theme';
@@ -127,6 +128,7 @@ export default function Dashboard() {
           />
         </div>
         <main className="flex-1 min-w-0 overflow-y-auto px-3 sm:px-6 py-5">
+          <ModelComparison crop={crop} />
           <div className="flex gap-1 mb-5 border-b border-[var(--border-color)] overflow-x-auto whitespace-nowrap relative">
             {TABS.map((t) => (
               <button key={t.key} onClick={() => setTab(t.key)}

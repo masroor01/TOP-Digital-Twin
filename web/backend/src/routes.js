@@ -87,6 +87,10 @@ export function buildRouter(store) {
 
   // Script 46's per-market directional (up/down) accuracy test -- static
   // validation results, not computed live. See Model_Output/MANIFEST.md.
+  router.get('/model-comparison', (req, res) => {
+    res.json({ rows: store.modelComparison });
+  });
+
   router.get('/directional-accuracy', (req, res) => {
     res.json({ rows: store.directionalAccuracy });
   });
