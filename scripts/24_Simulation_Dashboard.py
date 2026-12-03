@@ -29,6 +29,8 @@ from scipy.interpolate import PchipInterpolator
 # Portable base path
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MODEL_DIR = os.path.join(BASE, 'Model_Output', 'production_models')
+from prod_target import load_target_modes, restore_log_price
+TARGET_MODES = load_target_modes(MODEL_DIR)
 DOW_PATTERN_FILE = os.path.join(BASE, 'Model_Output', 'table_dow_pattern.csv')
 
 # Crop Seasonal Calendar
@@ -787,7 +789,8 @@ def predict(crop, h, feature_row):
     """
     cols = feature_columns[f'{crop}_{h}w']
     X = pd.DataFrame([{c: feature_row.get(c, 0) for c in cols}]).fillna(0)
-    log_pred = models[(crop, h)].predict(X)[0]
+    raw = models[(crop, h)].predict(X)
+    log_pred = restore_log_price(TARGET_MODES, f'{crop}_{h}w', raw, X)[0]
     return float(np.expm1(log_pred))
 
 

@@ -15,6 +15,15 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 const featureColumns = JSON.parse(fs.readFileSync(path.join(__dirname, 'feature_columns.json'), 'utf-8'));
 
+// 'level' (default) models output log1p(price at t+h). 'delta' models output the
+// log CHANGE from the origin-week log price, so the origin log_price is added
+// back before expm1. Written by Script 23, copied here by generate_js_models.py.
+// A missing file means every model is 'level' (pre-2026-12-03 behaviour).
+const targetModesPath = path.join(__dirname, 'target_modes.json');
+const targetModes = fs.existsSync(targetModesPath)
+  ? JSON.parse(fs.readFileSync(targetModesPath, 'utf-8'))
+  : {};
+
 const modelCache = new Map();
 
 async function loadModel(key) {
@@ -55,7 +64,16 @@ async function predictOne(crop, horizon, features) {
   const cols = featureColumns[key];
   if (!cols) throw new Error(`No feature columns for ${key}`);
   const input = buildInput(cols, features);
-  const logPred = predict(input);
+  let logPred = predict(input);
+  if (targetModes[key] === 'delta') {
+    // A change model needs the origin-week price. Markets with no recent price
+    // (reference_rows sufficient_history=False) have none: give no forecast
+    // (NaN) rather than a number built on a made-up origin of 0.
+    const origin = features.log_price === null || features.log_price === undefined || features.log_price === ''
+      ? NaN : Number(features.log_price);
+    if (!Number.isFinite(origin)) return NaN;
+    logPred += origin;
+  }
   return Math.expm1(logPred);
 }
 

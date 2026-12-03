@@ -114,4 +114,7 @@ index_path = os.path.join(OUT_DIR, 'feature_columns.json')
 with open(index_path, 'w', encoding='utf-8') as f:
     json.dump(feature_columns, f, indent=1)
 print(f'\nWrote {index_path}')
+import shutil
+shutil.copy2(os.path.join(MODEL_DIR, 'target_modes.json'), os.path.join(OUT_DIR, 'target_modes.json'))
+print('Copied target_modes.json (which models predict a change from origin price, not a level)')
 print('\nDone. Run `node backend/src/models/__fixtures__/verify.mjs` next to cross-check in Node.')

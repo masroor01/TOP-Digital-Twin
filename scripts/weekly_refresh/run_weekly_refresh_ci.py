@@ -296,7 +296,7 @@ if code != 0:
     fail_and_exit(f"Script 23 failed (exit {code}) -- production models may be in an inconsistent state, check Model_Output/production_models/ before trusting the dashboard")
 
 log("--- Syncing retrained models into web/ + regenerating JS models ---")
-web_model_files = ["feature_columns.json", "feature_ranges.json", "model_uncertainty.json",
+web_model_files = ["feature_columns.json", "target_modes.json", "feature_ranges.json", "model_uncertainty.json",
                     "macro_climate_staleness.json", "reference_rows.csv", "price_history.csv"]
 for f in web_model_files:
     src = REPO_ROOT / "Model_Output" / "production_models" / f
@@ -359,16 +359,19 @@ files_to_add = [
     "Model_Output/production_models/price_history.csv",
     "Model_Output/production_models/reference_rows.csv",
     "Model_Output/production_models/feature_columns.json",
+    "Model_Output/production_models/target_modes.json",
     "Model_Output/production_models/tomato_1w.joblib", "Model_Output/production_models/tomato_4w.joblib",
     "Model_Output/production_models/tomato_13w.joblib", "Model_Output/production_models/tomato_26w.joblib",
     "Model_Output/production_models/onion_1w.joblib", "Model_Output/production_models/onion_4w.joblib",
     "Model_Output/production_models/onion_13w.joblib", "Model_Output/production_models/onion_26w.joblib",
     "Model_Output/production_models/potato_1w.joblib", "Model_Output/production_models/potato_4w.joblib",
     "Model_Output/production_models/potato_13w.joblib", "Model_Output/production_models/potato_26w.joblib",
-    "web/data/production_models/feature_columns.json", "web/data/production_models/feature_ranges.json",
+    "web/data/production_models/feature_columns.json", "web/data/production_models/target_modes.json",
+    "web/data/production_models/feature_ranges.json",
     "web/data/production_models/model_uncertainty.json", "web/data/production_models/macro_climate_staleness.json",
     "web/data/production_models/reference_rows.csv", "web/data/production_models/price_history.csv",
     "web/backend/src/models/feature_columns.json",
+    "web/backend/src/models/target_modes.json",
     "web/backend/src/models/tomato_1w.js", "web/backend/src/models/tomato_4w.js",
     "web/backend/src/models/tomato_13w.js", "web/backend/src/models/tomato_26w.js",
     "web/backend/src/models/onion_1w.js", "web/backend/src/models/onion_4w.js",
