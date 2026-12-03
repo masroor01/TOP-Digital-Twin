@@ -1,0 +1,14 @@
+{
+  "tomato_1w": "level",
+  "tomato_4w": "level",
+  "tomato_13w": "level",
+  "tomato_26w": "level",
+  "onion_1w": "level",
+  "onion_4w": "level",
+  "onion_13w": "delta",
+  "onion_26w": "delta",
+  "potato_1w": "level",
+  "potato_4w": "level",
+  "potato_13w": "delta",
+  "potato_26w": "delta"
+}
