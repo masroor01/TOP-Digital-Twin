@@ -70,17 +70,21 @@ SEED     = 42
 VAL_WEEKS = 26   # held-out tail for early-stopping tree-count selection
 HISTORY_WEEKS = 104   # 2 years of actual price kept per market, for the dashboard's line chart
 
-# CHANGE-TARGET MODELS (2026-12-03). These (crop, horizon) pairs predict the
-# log CHANGE from the origin-week price (target - log_price) instead of the
-# level. With the level target their early stopping on the 26-week validation
-# tail kept 1-10 trees (the tail is a level regime shift: potato prices fell,
-# onion rose; trees cannot extrapolate a level), and in a 5-fold rolling-origin
-# test they scored -73.6 / -33.7 (potato 13w/26w) and +1.2 (onion 13w) skill vs
-# no-change. The change target scored +2.8 / +17.4 / +7.9 (and onion 26w
-# +15.7 -> +25.1). Other pairs are left on the level target: not tested for
-# this change, so not changed. Mode of every model is saved to target_modes.json
-# and consumers add log_price back via scripts/prod_target.py.
-DELTA_MODELS = {('potato', 13), ('potato', 26), ('onion', 13), ('onion', 26)}
+# CHANGE-TARGET MODELS. These (crop, horizon) pairs predict the log CHANGE from the origin-week price
+# (target - log_price) instead of the level. Mode of every model is saved to target_modes.json and consumers add
+# log_price back via scripts/prod_target.py.
+#   2026-12-03: potato 13/26 and onion 13/26. With the level target their early stopping on the 26-week validation
+#     tail kept 1-10 trees (the tail is a level regime shift: potato prices fell, onion rose; trees cannot extrapolate
+#     a level); a 5-fold rolling-origin test gave level -73.6 / -33.7 / +1.2 / +15.7 vs change +2.8 / +17.4 / +7.9 / +25.1
+#     (Model_Output/_delta_target_test_2026-12-03/).
+#   2026-12-04: onion 1/4, potato 1/4, tomato 1. Pre-registered selection test (Model_Output/_selection_test_2026-12-04/):
+#     the change target beat the level target by >= 3 skill points and was worse in <= 2 of 5 folds in these cells
+#     (onion 1w -30.3 -> -3.9, 4w -14.5 -> -7.8; potato 1w -41.0 -> -30.6, 4w -32.6 -> -18.5; tomato 1w -11.1 -> -0.3).
+#     Still at or below a no-change guess in all five, which the dashboard flags (web/data/table_horizon_reliability.csv).
+#   Left on the level target: tomato 4/13/26 (change target worse: 12.1 -> 9.2, 33.5 -> 18.6, 34.0 -> 28.5).
+DELTA_MODELS = {('potato', 1), ('potato', 4), ('potato', 13), ('potato', 26),
+                ('onion', 1), ('onion', 4), ('onion', 13), ('onion', 26),
+                ('tomato', 1)}
 
 LGBM_PARAMS = dict(
     objective='regression', metric='rmse', n_estimators=1000,
