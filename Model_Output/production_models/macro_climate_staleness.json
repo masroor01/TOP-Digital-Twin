@@ -1,16 +1,16 @@
 {
   "tomato": {
     "bank_credit_agri_cr": {
-      "as_of": "2026-07-27",
-      "weeks_stale": 17
+      "as_of": "2026-10-26",
+      "weeks_stale": 4
     },
     "export_veg_usd_mn": {
-      "as_of": "2026-05-25",
-      "weeks_stale": 26
+      "as_of": "2026-10-26",
+      "weeks_stale": 4
     },
     "import_veg_usd_mn": {
-      "as_of": "2026-05-25",
-      "weeks_stale": 26
+      "as_of": "2026-10-26",
+      "weeks_stale": 4
     },
     "crude_oil_usd_bbl": {
       "as_of": "2026-03-30",
@@ -21,24 +21,16 @@
       "weeks_stale": 34
     },
     "agri_wages_rs_day": {
-      "as_of": "2026-06-29",
-      "weeks_stale": 21
-    },
-    "repo_rate_pct": {
-      "as_of": "2026-08-31",
-      "weeks_stale": 12
-    },
-    "reverse_repo_pct": {
-      "as_of": "2026-08-31",
-      "weeks_stale": 12
+      "as_of": "2026-09-28",
+      "weeks_stale": 8
     },
     "usdinr_monthly_avg": {
       "as_of": "2026-06-29",
       "weeks_stale": 21
     },
     "wpi_fruits_vegetables": {
-      "as_of": "2026-04-27",
-      "weeks_stale": 30
+      "as_of": "2026-10-26",
+      "weeks_stale": 4
     },
     "wpi_vegetables_total": {
       "as_of": "2026-04-27",
@@ -49,28 +41,12 @@
       "weeks_stale": 30
     },
     "wpi_onion": {
-      "as_of": "2026-04-27",
-      "weeks_stale": 30
+      "as_of": "2026-10-26",
+      "weeks_stale": 4
     },
     "wpi_tomato": {
-      "as_of": "2026-04-27",
-      "weeks_stale": 30
-    },
-    "diesel_4city_rs_litre": {
-      "as_of": "2026-08-31",
-      "weeks_stale": 12
-    },
-    "lpg_nonsub_4city_rs_cyl": {
-      "as_of": "2026-06-29",
-      "weeks_stale": 21
-    },
-    "diesel_delhi_per_L": {
-      "as_of": "2026-08-31",
-      "weeks_stale": 12
-    },
-    "lpg_nonsub_delhi_per14kg": {
-      "as_of": "2026-06-29",
-      "weeks_stale": 21
+      "as_of": "2026-10-26",
+      "weeks_stale": 4
     },
     "chirps_rain_mm": {
       "as_of": "2026-09-28",
@@ -103,16 +79,16 @@
   },
   "onion": {
     "bank_credit_agri_cr": {
-      "as_of": "2026-07-27",
-      "weeks_stale": 17
+      "as_of": "2026-10-26",
+      "weeks_stale": 4
     },
     "export_veg_usd_mn": {
-      "as_of": "2026-05-25",
-      "weeks_stale": 26
+      "as_of": "2026-10-26",
+      "weeks_stale": 4
     },
     "import_veg_usd_mn": {
-      "as_of": "2026-05-25",
-      "weeks_stale": 26
+      "as_of": "2026-10-26",
+      "weeks_stale": 4
     },
     "crude_oil_usd_bbl": {
       "as_of": "2026-03-30",
@@ -123,24 +99,16 @@
       "weeks_stale": 34
     },
     "agri_wages_rs_day": {
-      "as_of": "2026-06-29",
-      "weeks_stale": 21
-    },
-    "repo_rate_pct": {
-      "as_of": "2026-08-31",
-      "weeks_stale": 12
-    },
-    "reverse_repo_pct": {
-      "as_of": "2026-08-31",
-      "weeks_stale": 12
+      "as_of": "2026-09-28",
+      "weeks_stale": 8
     },
     "usdinr_monthly_avg": {
       "as_of": "2026-06-29",
       "weeks_stale": 21
     },
     "wpi_fruits_vegetables": {
-      "as_of": "2026-04-27",
-      "weeks_stale": 30
+      "as_of": "2026-10-26",
+      "weeks_stale": 4
     },
     "wpi_vegetables_total": {
       "as_of": "2026-04-27",
@@ -151,28 +119,12 @@
       "weeks_stale": 30
     },
     "wpi_onion": {
-      "as_of": "2026-04-27",
-      "weeks_stale": 30
+      "as_of": "2026-10-26",
+      "weeks_stale": 4
     },
     "wpi_tomato": {
-      "as_of": "2026-04-27",
-      "weeks_stale": 30
-    },
-    "diesel_4city_rs_litre": {
-      "as_of": "2026-08-31",
-      "weeks_stale": 12
-    },
-    "lpg_nonsub_4city_rs_cyl": {
-      "as_of": "2026-06-29",
-      "weeks_stale": 21
-    },
-    "diesel_delhi_per_L": {
-      "as_of": "2026-08-31",
-      "weeks_stale": 12
-    },
-    "lpg_nonsub_delhi_per14kg": {
-      "as_of": "2026-06-29",
-      "weeks_stale": 21
+      "as_of": "2026-10-26",
+      "weeks_stale": 4
     },
     "chirps_rain_mm": {
       "as_of": "2026-09-28",
@@ -205,16 +157,16 @@
   },
   "potato": {
     "bank_credit_agri_cr": {
-      "as_of": "2026-07-27",
-      "weeks_stale": 17
+      "as_of": "2026-10-26",
+      "weeks_stale": 4
     },
     "export_veg_usd_mn": {
-      "as_of": "2026-05-25",
-      "weeks_stale": 26
+      "as_of": "2026-10-26",
+      "weeks_stale": 4
     },
     "import_veg_usd_mn": {
-      "as_of": "2026-05-25",
-      "weeks_stale": 26
+      "as_of": "2026-10-26",
+      "weeks_stale": 4
     },
     "crude_oil_usd_bbl": {
       "as_of": "2026-03-30",
@@ -225,24 +177,16 @@
       "weeks_stale": 34
     },
     "agri_wages_rs_day": {
-      "as_of": "2026-06-29",
-      "weeks_stale": 21
-    },
-    "repo_rate_pct": {
-      "as_of": "2026-08-31",
-      "weeks_stale": 12
-    },
-    "reverse_repo_pct": {
-      "as_of": "2026-08-31",
-      "weeks_stale": 12
+      "as_of": "2026-09-28",
+      "weeks_stale": 8
     },
     "usdinr_monthly_avg": {
       "as_of": "2026-06-29",
       "weeks_stale": 21
     },
     "wpi_fruits_vegetables": {
-      "as_of": "2026-04-27",
-      "weeks_stale": 30
+      "as_of": "2026-10-26",
+      "weeks_stale": 4
     },
     "wpi_vegetables_total": {
       "as_of": "2026-04-27",
@@ -253,28 +197,12 @@
       "weeks_stale": 30
     },
     "wpi_onion": {
-      "as_of": "2026-04-27",
-      "weeks_stale": 30
+      "as_of": "2026-10-26",
+      "weeks_stale": 4
     },
     "wpi_tomato": {
-      "as_of": "2026-04-27",
-      "weeks_stale": 30
-    },
-    "diesel_4city_rs_litre": {
-      "as_of": "2026-08-31",
-      "weeks_stale": 12
-    },
-    "lpg_nonsub_4city_rs_cyl": {
-      "as_of": "2026-06-29",
-      "weeks_stale": 21
-    },
-    "diesel_delhi_per_L": {
-      "as_of": "2026-08-31",
-      "weeks_stale": 12
-    },
-    "lpg_nonsub_delhi_per14kg": {
-      "as_of": "2026-06-29",
-      "weeks_stale": 21
+      "as_of": "2026-10-26",
+      "weeks_stale": 4
     },
     "chirps_rain_mm": {
       "as_of": "2026-09-28",
