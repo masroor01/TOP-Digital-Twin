@@ -15,6 +15,8 @@ export default function SimulationTab({ sim, crop, market, marketId, overrides, 
   const [dailyOpen, setDailyOpen] = useState(false);
   const [daily, setDaily] = useState(null);
   const [dailyLoading, setDailyLoading] = useState(false);
+  const [reliability, setReliability] = useState([]);
+  useEffect(() => { api.horizonReliability().then((r) => setReliability(r.rows || [])).catch(() => setReliability([])); }, []);
 
   // The daily curve belongs to one crop, market and scenario, so it is re-fetched whenever any of them changes
   // while the section is open (otherwise it would keep showing the market it was first opened for).
@@ -111,6 +113,15 @@ export default function SimulationTab({ sim, crop, market, marketId, overrides, 
                 <Badge>🌾 {SEASON_LABEL[t.season] || t.season}</Badge>
               </div>
             )}
+            {(() => {
+              const rel = reliability.find((r) => r.crop === crop && r.horizon_weeks === t.horizon);
+              if (!rel || rel.beats_no_change) return null;
+              return (
+                <div className="text-center mt-1" title={`Backtest 2022–26: this forecast was ${Math.abs(rel.skill_vs_no_change).toFixed(1)} points worse than simply carrying the last price forward (skill ${rel.skill_vs_no_change.toFixed(1)}). Use the last observed price as the safer reference at this horizon.`}>
+                  <Badge tone="up">≈ No better than no-change</Badge>
+                </div>
+              );
+            })()}
           </div>
         ))}
       </div>

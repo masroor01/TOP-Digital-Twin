@@ -87,6 +87,10 @@ export function buildRouter(store) {
 
   // Script 46's per-market directional (up/down) accuracy test -- static
   // validation results, not computed live. See Model_Output/MANIFEST.md.
+  router.get('/horizon-reliability', (req, res) => {
+    res.json({ rows: store.horizonReliability });
+  });
+
   router.get('/model-comparison', (req, res) => {
     res.json({ rows: store.modelComparison });
   });

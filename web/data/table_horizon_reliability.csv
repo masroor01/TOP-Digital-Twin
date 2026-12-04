@@ -1,0 +1,13 @@
+crop,horizon_weeks,target,skill_vs_no_change,beats_no_change
+onion,1,change,-3.9,False
+onion,4,change,-7.8,False
+onion,13,change,7.6,True
+onion,26,change,25.1,True
+potato,1,change,-30.6,False
+potato,4,change,-18.5,False
+potato,13,change,2.7,True
+potato,26,change,15.8,True
+tomato,1,change,-0.3,False
+tomato,4,level,12.1,True
+tomato,13,level,33.5,True
+tomato,26,level,34.0,True

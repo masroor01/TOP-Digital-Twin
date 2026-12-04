@@ -1,7 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import { parse } from 'csv-parse/sync';
-import { MODEL_DIR, DOW_PATTERN_FILE, DIRECTIONAL_ACCURACY_FILE, MODEL_COMPARISON_FILE, MARKET_ACCURACY_FILE, SHAP_LAYER_FILE, SHAP_FEATURES_FILE } from './config.js';
+import { MODEL_DIR, DOW_PATTERN_FILE, DIRECTIONAL_ACCURACY_FILE, MODEL_COMPARISON_FILE, HORIZON_RELIABILITY_FILE, MARKET_ACCURACY_FILE, SHAP_LAYER_FILE, SHAP_FEATURES_FILE } from './config.js';
 
 function readJSON(file) {
   const p = path.join(MODEL_DIR, file);
@@ -65,6 +65,12 @@ export function loadAll() {
     modelComparison = readCSV(MODEL_COMPARISON_FILE).map(coerceRow);
   }
 
+  // Backtest skill vs no-change of the model now in production, per crop x horizon (Model_Output/_selection_test_2026-12-04/).
+  let horizonReliability = [];
+  if (fs.existsSync(HORIZON_RELIABILITY_FILE)) {
+    horizonReliability = readCSV(HORIZON_RELIABILITY_FILE).map(coerceRow);
+  }
+
   let directionalAccuracy = [];
   if (fs.existsSync(DIRECTIONAL_ACCURACY_FILE)) {
     directionalAccuracy = readCSV(DIRECTIONAL_ACCURACY_FILE).map(coerceRow);
@@ -118,5 +124,5 @@ export function loadAll() {
     `${marketAccuracy.size} market-accuracy cells, ${shapLayers.length} SHAP layer rows, ${shapFeatures.length} SHAP feature rows.`
   );
 
-  return { featureColumns, featureRanges, uncertainty, staleness, reference, history, dailyNoise, directionalAccuracy, modelComparison, marketAccuracy, shapLayers, shapFeatures };
+  return { featureColumns, featureRanges, uncertainty, staleness, reference, history, dailyNoise, directionalAccuracy, modelComparison, horizonReliability, marketAccuracy, shapLayers, shapFeatures };
 }

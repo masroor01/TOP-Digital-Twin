@@ -15,6 +15,7 @@ export const api = {
   simulate: (payload) => client.post('/simulate', payload).then((r) => r.data),
   dailyCurve: (payload) => client.post('/daily-curve', payload).then((r) => r.data),
   policyAnalogues: () => client.get('/policy-analogues').then((r) => r.data),
+  horizonReliability: () => client.get('/horizon-reliability').then((r) => r.data),
   modelComparison: () => client.get('/model-comparison').then((r) => r.data),
   directionalAccuracy: () => client.get('/directional-accuracy').then((r) => r.data),
   shap: () => client.get('/shap').then((r) => r.data),

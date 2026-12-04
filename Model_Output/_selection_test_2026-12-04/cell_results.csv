@@ -1,0 +1,13 @@
+crop,h,A_current,B_featureset_level,B_featureset_level_worse_folds,C_M6_delta,C_M6_delta_worse_folds,D_featureset_x_target,D_featureset_x_target_worse_folds,E_plus_shrink_nochange,E_plus_shrink_nochange_worse_folds,E_causal_f345,A_f345,B_featureset_level_adopt,C_M6_delta_adopt,D_featureset_x_target_adopt,E_plus_shrink_nochange_adopt
+onion,1,-30.3,-20.7,1,-3.9,0,-3.9,0,-1.0,0,-1.2,-25.2,True,True,True,True
+onion,4,-14.5,-14.5,0,-7.8,1,-7.8,1,-9.1,1,-10.3,-12.3,False,True,True,True
+onion,13,5.0,-12.0,1,7.6,2,-10.4,2,-0.3,2,-14.5,9.8,False,False,False,False
+onion,26,10.3,10.3,0,25.1,0,25.1,0,22.7,2,20.5,11.8,False,True,True,True
+potato,1,-41.0,-44.8,3,-30.6,1,-14.6,0,-3.9,0,-4.9,-36.7,False,True,True,True
+potato,4,-32.6,-42.3,4,-18.5,2,-24.3,2,-5.9,0,-2.7,-27.5,False,True,True,True
+potato,13,-53.2,-30.9,1,2.7,0,-11.7,0,-2.2,0,-26.7,-63.1,True,True,True,True
+potato,26,-35.7,-20.6,1,15.8,1,15.8,1,14.8,1,-9.4,-55.4,True,True,True,True
+tomato,1,-11.1,-8.2,2,-0.3,0,-0.2,0,1.5,0,1.5,-11.5,False,True,True,True
+tomato,4,12.1,9.4,1,9.2,3,9.4,1,11.1,2,14.2,13.9,False,False,False,False
+tomato,13,33.5,28.0,1,18.6,5,28.0,1,27.3,3,27.9,35.3,False,False,False,False
+tomato,26,34.0,30.8,3,28.5,4,30.8,3,28.6,4,29.1,29.9,False,False,False,False
