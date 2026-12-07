@@ -41,8 +41,8 @@
   },
   "usdinr_monthly_avg": {
     "min": 63.64,
-    "median": 79.55,
-    "max": 95.6
+    "median": 82.02,
+    "max": 95.77
   },
   "wpi_fruits_vegetables": {
     "min": 117.5,
@@ -106,7 +106,7 @@
   },
   "era5_dtr": {
     "min": 2.814279816430906,
-    "median": 10.16877527702099,
+    "median": 10.18632467862536,
     "max": 16.007957147922575
   },
   "era5_heat_35": {

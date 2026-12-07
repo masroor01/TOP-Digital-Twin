@@ -24,10 +24,6 @@
       "as_of": "2026-09-28",
       "weeks_stale": 8
     },
-    "usdinr_monthly_avg": {
-      "as_of": "2026-06-29",
-      "weeks_stale": 21
-    },
     "wpi_fruits_vegetables": {
       "as_of": "2026-10-26",
       "weeks_stale": 4
@@ -102,10 +98,6 @@
       "as_of": "2026-09-28",
       "weeks_stale": 8
     },
-    "usdinr_monthly_avg": {
-      "as_of": "2026-06-29",
-      "weeks_stale": 21
-    },
     "wpi_fruits_vegetables": {
       "as_of": "2026-10-26",
       "weeks_stale": 4
@@ -179,10 +171,6 @@
     "agri_wages_rs_day": {
       "as_of": "2026-09-28",
       "weeks_stale": 8
-    },
-    "usdinr_monthly_avg": {
-      "as_of": "2026-06-29",
-      "weeks_stale": 21
     },
     "wpi_fruits_vegetables": {
       "as_of": "2026-10-26",
