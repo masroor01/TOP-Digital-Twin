@@ -60,7 +60,7 @@ Deployed as a single Node.js app (build command: `npm run build`, start command:
 
 ## Security notes (from the 2026-08-31 audit)
 
-- **Rate limiting**: general API limit 120 req/min/IP. `app.set('trust proxy', 1)` is required for this to key on the real client IP rather than Hostinger's edge — don't remove it.
+- **Rate limiting**: general API limit 120 req/min/IP. `app.set('trust proxy', 1)` is required for this to key on the real client IP rather than the host's proxy — don't remove it.
 - **`overrides` size cap** (`/api/simulate`, `/api/daily-curve`): capped at `MAX_OVERRIDE_KEYS` (40). Confirmed exploitable before this fix — 500 garbage override keys measured at ~1.1s live; a 2MB request body full of short keys (Node's single-threaded, this blocks everyone) would have scaled to minutes.
 - **`/api/ai-brief` removed 2026-11-13** (it called a paid Anthropic API); the hardening notes that used to be here no longer apply.
 - Basic headers: `X-Powered-By` disabled, `X-Content-Type-Options: nosniff`, `X-Frame-Options: SAMEORIGIN`, `Referrer-Policy: strict-origin-when-cross-origin`.
