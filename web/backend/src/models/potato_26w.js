@@ -177,7 +177,7 @@ export function predict_potato_26w(input) {
                             }
                         }
                     } else {
-                        if (input[11] > 7.133567382692263) {
+                        if (input[11] > 7.133567382692264) {
                             var0 = -0.030184266056864355;
                         } else {
                             var0 = 0.015307529707328271;
@@ -264,7 +264,7 @@ export function predict_potato_26w(input) {
                         }
                     }
                 } else {
-                    if (input[0] > 6.078864465290489) {
+                    if (input[0] > 6.07886446529049) {
                         var0 = 0.031706843219838396;
                     } else {
                         var0 = 0.05988509091246795;
