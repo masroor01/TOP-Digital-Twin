@@ -4,7 +4,7 @@ name: Weekly Data Refresh (CI)
 # Windows Task Scheduler). Independent of it -- see
 # scripts/weekly_refresh/run_weekly_refresh_ci.py's docstring for the exact
 # differences. Opens a PR instead of pushing to master directly, so nothing
-# public changes (Hostinger only redeploys on a push to master) until a
+# public changes (Render only redeploys on a push to master) until a
 # human reviews and merges -- see the 2026-09-16 decision recorded in
 # scripts/weekly_refresh/README.md.
 
@@ -122,7 +122,7 @@ jobs:
 
             Review the diff (retrained models, refreshed reference data,
             regenerated JS models) before merging -- merging this PR is what
-            actually updates the live dashboard, since Hostinger only
+            actually updates the live dashboard, since Render only
             redeploys on a push to `master`. The `run_weekly_refresh_ci.py`
             step already gated this on a clean `verify.mjs` pass, so the JS
             models are confirmed to reproduce the Python predictions

@@ -14,7 +14,7 @@ const store = loadAll();
 
 const app = express();
 app.disable('x-powered-by');
-app.set('trust proxy', 1); // behind Hostinger's edge/CDN -- needed for rate-limit to key on the real client IP, not the proxy's
+app.set('trust proxy', 1); // behind the host's proxy (Render) -- needed for rate-limit to key on the real client IP, not the proxy's
 
 // Minimal manual security headers (no helmet dependency for one line each).
 app.use((req, res, next) => {
@@ -35,9 +35,9 @@ app.use('/api', buildRouter(store));
 
 // Serve the built React frontend (web/frontend/dist) as static files, with
 // an SPA catch-all so client-side routing works on a hard refresh. Lets the
-// whole app run as ONE Express process -- deliberate, since Hostinger's
-// "Deploy Web App" only supports single-process Node runtimes (no separate
-// static host + API server pair, and no Python for a third process either).
+// whole app run as ONE Express process -- deliberate, first chosen for Hostinger's
+// single-process Node runtime and kept on Render (see render.yaml): no separate
+// static host + API server pair, and no Python process.
 const FRONTEND_DIST = path.resolve(__dirname, '..', '..', 'frontend', 'dist');
 if (fs.existsSync(FRONTEND_DIST)) {
   app.use(express.static(FRONTEND_DIST));
