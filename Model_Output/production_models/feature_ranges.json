@@ -1,18 +1,18 @@
 {
   "bank_credit_agri_cr": {
     "min": 9171460.0,
-    "median": 15756970.0,
-    "max": 27324305.7
+    "median": 16649250.0,
+    "max": 28977899.9
   },
   "export_veg_usd_mn": {
     "min": 2005.7,
-    "median": 3849.9,
+    "median": 3977.4,
     "max": 5152.8
   },
   "import_veg_usd_mn": {
     "min": 1340.1,
-    "median": 2737.6,
-    "max": 3814.2
+    "median": 2806.5,
+    "max": 4969.3
   },
   "crude_oil_usd_bbl": {
     "min": 19.9,
@@ -26,12 +26,12 @@
   },
   "agri_wages_rs_day": {
     "min": 301.9,
-    "median": 383.0,
-    "max": 526.4
+    "median": 387.5,
+    "max": 532.0
   },
   "repo_rate_pct": {
     "min": 4.0,
-    "median": 5.75,
+    "median": 5.5,
     "max": 6.5
   },
   "reverse_repo_pct": {
@@ -46,7 +46,7 @@
   },
   "wpi_fruits_vegetables": {
     "min": 117.5,
-    "median": 197.2,
+    "median": 198.5,
     "max": 291.6
   },
   "wpi_vegetables_total": {
@@ -61,12 +61,12 @@
   },
   "wpi_onion": {
     "min": 102.3,
-    "median": 200.5,
+    "median": 204.1,
     "max": 729.8
   },
   "wpi_tomato": {
     "min": 91.4,
-    "median": 232.3,
+    "median": 250.1,
     "max": 1043.6
   },
   "diesel_4city_rs_litre": {
@@ -76,7 +76,7 @@
   },
   "lpg_nonsub_4city_rs_cyl": {
     "min": 525.625,
-    "median": 819.625,
+    "median": 851.55,
     "max": 1113.25
   },
   "diesel_delhi_per_L": {
@@ -86,7 +86,7 @@
   },
   "lpg_nonsub_delhi_per14kg": {
     "min": 524.0,
-    "median": 809.5,
+    "median": 841.3,
     "max": 1103.0
   },
   "era5_tmax": {
