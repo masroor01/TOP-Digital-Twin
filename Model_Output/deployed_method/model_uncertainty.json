@@ -1,0 +1,50 @@
+{
+  "onion_1w": {
+    "rmse": 341.7,
+    "wape": 8.3
+  },
+  "onion_4w": {
+    "rmse": 653.1,
+    "wape": 19.7
+  },
+  "onion_13w": {
+    "rmse": 1059.0,
+    "wape": 32.9
+  },
+  "onion_26w": {
+    "rmse": 1154.0,
+    "wape": 31.7
+  },
+  "potato_1w": {
+    "rmse": 120.8,
+    "wape": 6.0
+  },
+  "potato_4w": {
+    "rmse": 248.6,
+    "wape": 13.8
+  },
+  "potato_13w": {
+    "rmse": 440.3,
+    "wape": 27.0
+  },
+  "potato_26w": {
+    "rmse": 470.7,
+    "wape": 28.5
+  },
+  "tomato_1w": {
+    "rmse": 620.3,
+    "wape": 15.1
+  },
+  "tomato_4w": {
+    "rmse": 1162.6,
+    "wape": 31.4
+  },
+  "tomato_13w": {
+    "rmse": 1368.2,
+    "wape": 37.0
+  },
+  "tomato_26w": {
+    "rmse": 1342.1,
+    "wape": 36.5
+  }
+}

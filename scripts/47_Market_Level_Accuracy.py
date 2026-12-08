@@ -76,8 +76,9 @@ if sys.stdout.encoding != 'utf-8':
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT_DIR = os.path.join(BASE, 'Model_Output')
-PRED_FILE = os.path.join(OUT_DIR, 'dm_market_level_predictions.csv')
 REF_FILE = os.path.join(OUT_DIR, 'production_models', 'reference_rows.csv')
+PRED_FILE = os.environ.get('TWIN_EVAL_PRED', os.path.join(OUT_DIR, 'dm_market_level_predictions.csv'))
+OUT_DIR = os.environ.get('TWIN_EVAL_OUT', OUT_DIR)
 
 K_STATE = 100    # pseudo-count (backtested weeks) for state -> crop shrinkage
 K_MARKET = 52    # pseudo-count (backtested weeks) for market -> state shrinkage

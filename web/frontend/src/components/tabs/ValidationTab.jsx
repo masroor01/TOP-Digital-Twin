@@ -24,10 +24,8 @@ export default function ValidationTab() {
         Every other metric in this dashboard (RMSE, WAPE, Model Accuracy) measures how close the predicted price
         <em> level</em> was. This measures something different: for every per-market forecast, did the model correctly
         call whether the price would go <b>up</b> or <b>down</b> from where it stood when the forecast was made —
-        regardless of by how much? Tested against a 50% coin-flip null with a binomial test. At one week the call
-        is only slightly better than a coin flip (52 to 55%); from four weeks onward it is clearly better, and it is
-        strongest at 13 to 26 weeks for tomato and onion. Corrected 10 Oct 2026: an earlier version measured the
-        change from the wrong starting week and overstated these figures.
+        regardless of by how much? Tested against a 50% coin-flip null with a binomial test. At one week the call is barely better than a coin flip (52 to 53%). It improves with the horizon and is
+        strongest at 26 weeks (75 to 84%); potato stays near 57% at 4 and 13 weeks. Rescored 8 Dec 2026 for the models now in use.
       </p>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-6">

@@ -65,8 +65,8 @@ export default function FeatureImportanceTab({ crop, horizon }) {
       <SectionLabel>How Importance Shifts Across Horizons</SectionLabel>
       <p className="text-sm text-[var(--text-secondary)] mb-4 max-w-3xl">
         Each bar is 100% of the model's explained prediction for {cropLabel} at that horizon, split by data layer.
-        Watch how <b>Price</b>'s share typically shrinks at longer horizons as recent price momentum becomes a
-        weaker signal, while seasonal/macro/climate layers pick up more of the weight.
+        For most crop and horizon pairs the model predicts the change from the current price, and these shares
+        explain that change. They show what the model relies on, not what causes prices to move.
       </p>
       <Card className="p-4 mb-6">
         <PlotChart
