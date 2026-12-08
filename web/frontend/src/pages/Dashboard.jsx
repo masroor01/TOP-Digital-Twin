@@ -98,10 +98,13 @@ export default function Dashboard() {
     if (!market || market._crop !== crop) return;
     let cancelled = false;
     setSimError(null);
-    api.simulate({ crop, marketId: market.marketId, horizon, overrides })
-      .then((r) => { if (!cancelled) setSim(r); })
-      .catch((e) => { if (!cancelled) setSimError(e?.response?.data?.error || e.message); });
-    return () => { cancelled = true; };
+    // Wait for a short pause: a dragged slider fires on every step and would use up the rate limit.
+    const timer = setTimeout(() => {
+      api.simulate({ crop, marketId: market.marketId, horizon, overrides })
+        .then((r) => { if (!cancelled) setSim(r); })
+        .catch((e) => { if (!cancelled) setSimError(e?.response?.data?.error || e.message); });
+    }, 250);
+    return () => { cancelled = true; clearTimeout(timer); };
   }, [crop, market?.marketId, horizon, overrides]);
 
   const marketCounts = meta?.marketCounts;

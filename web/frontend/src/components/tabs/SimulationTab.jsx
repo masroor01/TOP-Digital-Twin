@@ -25,11 +25,13 @@ export default function SimulationTab({ sim, crop, market, marketId, overrides, 
     if (!dailyOpen) return undefined;
     let stale = false;
     setDailyLoading(true);
-    api.dailyCurve({ crop, marketId, overrides })
-      .then((d) => { if (!stale) setDaily(d); })
-      .catch(() => { if (!stale) setDaily(null); })
-      .finally(() => { if (!stale) setDailyLoading(false); });
-    return () => { stale = true; };
+    const timer = setTimeout(() => {
+      api.dailyCurve({ crop, marketId, overrides })
+        .then((d) => { if (!stale) setDaily(d); })
+        .catch(() => { if (!stale) setDaily(null); })
+        .finally(() => { if (!stale) setDailyLoading(false); });
+    }, 250);
+    return () => { stale = true; clearTimeout(timer); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [dailyOpen, crop, marketId, overridesKey]);
 
@@ -76,8 +78,12 @@ export default function SimulationTab({ sim, crop, market, marketId, overrides, 
       {dq.dataWeeksStale >= 8 && (
         <Alert tone="warning">⚠️ <b>Feed Staleness:</b> Market data is <b>{dq.dataWeeksStale} weeks</b> behind current calendar date.</Alert>
       )}
-      {dq.sufficientHistory === false && (
-        <Alert tone="error">🛑 <b>Insufficient History:</b> Market lacks pre-baseline trade data; treated as placeholder.</Alert>
+      {dq.noForecast && (
+        <Alert tone="error">🛑 <b>No forecast for this market:</b> it has no recent price to forecast from
+          {kpis.lastObservedDate ? <> (last trade {fmtDate(kpis.lastObservedDate, { year: true })})</> : null}.</Alert>
+      )}
+      {!dq.noForecast && dq.sufficientHistory === false && (
+        <Alert tone="error">🛑 <b>Insufficient History:</b> This market has too little trade data for its forecast to be relied on.</Alert>
       )}
       {dq.staleReference && (dq.sufficientHistory === null || dq.sufficientHistory !== false) && (
         <Alert tone="warning">⚠️ <b>Stale Reference Price:</b> Most recent trade occurred on <b>{fmtDate(kpis.lastObservedDate, { year: true })}</b>.</Alert>
@@ -101,6 +107,9 @@ export default function SimulationTab({ sim, crop, market, marketId, overrides, 
           </p>
         </InfoButton>
       </div>
+      <p className="text-xs text-[var(--text-secondary)] mb-2">
+        Forecasts start from the week of <b>{fmtDate(sim.asOf, { year: true })}</b>.
+      </p>
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4">
         {ticker.map((t) => (
           <div key={t.horizon}>
@@ -108,6 +117,9 @@ export default function SimulationTab({ sim, crop, market, marketId, overrides, 
               spark={t.spark} sparkColor={cropColor} accent={cropColor}
               icon={<CropBadge crop={crop} icon={CROP_ICON[crop]} color={cropColor} size="sm" />}
               help={t.rmse ? `±₹${Math.round(t.rmse).toLocaleString()} (${t.wape.toFixed(0)}% WAPE)` : ''} />
+            {new Date(t.date).getTime() + 7 * 86400000 <= Date.now() && (
+              <div className="text-center mb-1"><Badge>⏱ This week has already passed</Badge></div>
+            )}
             {t.season && (
               <div className="text-center -mt-1.5">
                 <Badge>🌾 {SEASON_LABEL[t.season] || t.season}</Badge>
@@ -129,7 +141,7 @@ export default function SimulationTab({ sim, crop, market, marketId, overrides, 
       <RegimeNotice regime={sim.regime} horizon={horizon} />
       <p className="text-xs text-[var(--text-secondary)] mb-2">
         Scenario results are model sensitivities, not causal estimates of what a policy or shock would actually do.
-        {crop === 'onion' && ' The export ban, minimum export price and export duty do not move the model forecast (it has no reliable policy signal to learn from); switching one on shows historical analogues below instead.'}
+        {crop === 'onion' && ' The export ban, minimum export price and export duty are not applied to the forecast, because their price effect could not be identified; switching one on shows historical analogues below instead.'}
       </p>
       {(() => {
         const flat = (sim.isolatedEffects || []).filter((e) => e.noResponse && !String(e.field).startsWith('export_') && e.field !== 'mep_usd_per_tonne');
@@ -147,9 +159,11 @@ export default function SimulationTab({ sim, crop, market, marketId, overrides, 
         <Metric label={`Scenario`} value={fmtRs(kpis.scenario, { perQ: true })} sub={fmtRsKg(kpis.scenario)}
           delta={`${fmtRs(kpis.delta)} (${fmtPct(kpis.deltaPct)})`} deltaTone={deltaTone}
           help="Model projection with active scenario modifier inputs." />
-        <Metric label="Live Mandi Price"
+        <Metric label="Latest Mandi Price"
           value={kpis.lastObservedPrice != null ? fmtRs(kpis.lastObservedPrice, { perQ: true }) : 'N/A'}
-          sub={kpis.lastObservedPrice != null ? fmtRsKg(kpis.lastObservedPrice) : undefined}
+          sub={kpis.lastObservedPrice != null
+            ? `${fmtRsKg(kpis.lastObservedPrice)}${kpis.lastObservedDate ? ` · week of ${fmtDate(kpis.lastObservedDate, { year: true })}` : ''}`
+            : undefined}
           help="Most recent non-imputed trade price reported from the mandi." />
         <Metric label="Model Accuracy" value={kpis.wape != null ? `~${Math.max(0, 100 - kpis.wape).toFixed(0)}%` : 'N/A'}
           delta={

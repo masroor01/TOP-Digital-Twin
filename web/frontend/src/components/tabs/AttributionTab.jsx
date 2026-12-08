@@ -7,6 +7,10 @@ export default function AttributionTab({ sim }) {
   if (!sim) return <Spinner label="Running simulation…" />;
   const { isolatedEffects, sumIsolated, interactionGap, kpis } = sim;
 
+  if (sim.dataQuality?.noForecast) {
+    return <Alert tone="info">This market has no recent price, so there is no forecast to attribute.</Alert>;
+  }
+
   if (!isolatedEffects.length) {
     return <Alert tone="info">No scenario modifiers are active. Adjust a policy, climate, or macro field in the sidebar to see its isolated price effect here.</Alert>;
   }
