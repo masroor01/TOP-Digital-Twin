@@ -12,7 +12,7 @@ const FEATURES = [
     icon: '⚙️',
     gradient: 'linear-gradient(135deg, var(--brand) 0%, var(--brand-light) 100%)',
     title: 'What-If Scenario Simulator',
-    body: 'Move a policy, climate, or macro lever — an export ban, a heat wave, a rainfall shock, a repo-rate change — and see the model\'s multi-horizon price response update live. Results are model sensitivities, not causal estimates.',
+    body: 'Move a climate or macro lever — a heat wave, a rainfall shock, a repo-rate change — and see how the model\'s forecasts respond. Onion export controls show what happened after past actions instead. Results are model sensitivities, not causal estimates.',
   },
   {
     icon: '🎯',
@@ -86,7 +86,7 @@ export default function Home() {
           <FadeIn delay={0.1}>
             <p className="text-[var(--text-secondary)] text-lg max-w-2xl mx-auto mt-6 leading-relaxed">
               A six-layer data-fusion model forecasting weekly APMC wholesale prices 1 to 26 weeks out —
-              and a live simulator for testing how policy, climate, and macro shocks move them.
+              and a what-if simulator showing how the model responds to climate and macro changes.
             </p>
           </FadeIn>
           <FadeIn delay={0.15}>

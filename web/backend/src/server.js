@@ -25,13 +25,21 @@ app.use((req, res, next) => {
 });
 
 app.use(cors());
-app.use(express.json({ limit: '2mb' }));
+app.use(express.json({ limit: '16kb' })); // the largest real request is a few kB
 
 // General API rate limit -- generous (this is a public, read-mostly demo
 // tool with no accounts), but stops a single client from hammering it.
-app.use('/api', rateLimit({ windowMs: 60 * 1000, limit: 120, standardHeaders: true, legacyHeaders: false }));
+app.use('/api', rateLimit({ windowMs: 60 * 1000, limit: 120, standardHeaders: true, legacyHeaders: false,
+  message: { error: 'Too many requests. Please wait a minute and try again.' } }));
 
 app.use('/api', buildRouter(store));
+
+// JSON errors (bad or oversized bodies) without internal details.
+app.use('/api', (err, req, res, next) => {
+  const status = err.status || 500;
+  if (status >= 500) console.error(err);
+  res.status(status).json({ error: status === 413 ? 'request too large' : status < 500 ? 'invalid request' : 'internal error' });
+});
 
 // Serve the built React frontend (web/frontend/dist) as static files, with
 // an SPA catch-all so client-side routing works on a hard refresh. Lets the

@@ -64,16 +64,14 @@ async function predictOne(crop, horizon, features) {
   const cols = featureColumns[key];
   if (!cols) throw new Error(`No feature columns for ${key}`);
   const input = buildInput(cols, features);
+  // Markets with no recent price (reference_rows sufficient_history=False) get no
+  // forecast (NaN) from either model type: a change model has no origin to add to,
+  // and a level model would be reading a price of 0.
+  const origin = features.log_price === null || features.log_price === undefined || features.log_price === ''
+    ? NaN : Number(features.log_price);
+  if (!Number.isFinite(origin)) return NaN;
   let logPred = predict(input);
-  if (targetModes[key] === 'delta') {
-    // A change model needs the origin-week price. Markets with no recent price
-    // (reference_rows sufficient_history=False) have none: give no forecast
-    // (NaN) rather than a number built on a made-up origin of 0.
-    const origin = features.log_price === null || features.log_price === undefined || features.log_price === ''
-      ? NaN : Number(features.log_price);
-    if (!Number.isFinite(origin)) return NaN;
-    logPred += origin;
-  }
+  if (targetModes[key] === 'delta') logPred += origin;
   return Math.expm1(logPred);
 }
 

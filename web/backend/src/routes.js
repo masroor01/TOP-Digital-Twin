@@ -23,9 +23,21 @@ const DAY_MS = 24 * 3600 * 1000;
 // keys could block the single-threaded Node process for minutes). Reject
 // rather than silently truncate, so a real bug upstream doesn't get masked.
 const MAX_OVERRIDE_KEYS = 60;
-function tooManyOverrides(overrides) {
-  return overrides && typeof overrides === 'object' && Object.keys(overrides).length > MAX_OVERRIDE_KEYS;
+
+// Checks the shape of the scenario inputs as well as their number.
+function overridesError(overrides, allowed) {
+  if (overrides === null || typeof overrides !== 'object' || Array.isArray(overrides)) return 'overrides must be an object';
+  const entries = Object.entries(overrides);
+  if (entries.length > MAX_OVERRIDE_KEYS) return `too many override fields (max ${MAX_OVERRIDE_KEYS})`;
+  if (entries.some(([k]) => !allowed.has(k))) return 'unknown override field';
+  if (entries.some(([, v]) => !Number.isFinite(v))) return 'override values must be numbers';
+  return null;
 }
+
+// Export-policy switches are NOT applied to the forecast: their price effect is not identified (one escalating episode;
+// Scripts 66-68 and 83), and the page shows historical analogues instead. Models retrained from 4 Dec 2026 do split on
+// these columns, so this has to be enforced here rather than assumed.
+const NOT_APPLIED = ['export_banned', 'mep_usd_per_tonne', 'export_duty_pct'];
 
 // FIXED 2026-09-02 (audit finding): /multi-history's marketIds query param
 // had no cap, unlike every other list-type input in this file -- a
@@ -47,7 +59,8 @@ const ROLLING_DERIVED = {
   modis_lst_mean: [['modis_lst_mean_roll4', 4, false]],
 };
 function buildScenario(baseRow, overrides) {
-  const scenario = { ...baseRow, ...overrides };
+  const applied = Object.fromEntries(Object.entries(overrides).filter(([k]) => !NOT_APPLIED.includes(k)));
+  const scenario = { ...baseRow, ...applied };
   for (const [raw, derived] of Object.entries(ROLLING_DERIVED)) {
     const nv = Number(overrides[raw]), bv = Number(baseRow[raw]);
     if (overrides[raw] === undefined || !Number.isFinite(nv) || !Number.isFinite(bv) || nv === bv) continue;
@@ -62,6 +75,9 @@ function buildScenario(baseRow, overrides) {
 
 export function buildRouter(store) {
   const router = express.Router();
+  const allowedOverrides = new Set([
+    ...POLICY_FIELDS, ...CLIMATE_FIELDS, ...MACRO_FIELDS, ...INFRA_FIELDS, ...Object.values(store.featureColumns).flat(),
+  ]);
 
   // ── Metadata ────────────────────────────────────────────────────────────
   router.get('/meta', (req, res) => {
@@ -224,15 +240,18 @@ export function buildRouter(store) {
   // ── Core simulation ─────────────────────────────────────────────────────
   router.post('/simulate', async (req, res) => {
     try {
-      const { crop, marketId, horizon, overrides = {} } = req.body;
+      const { crop, marketId, horizon, overrides = {} } = req.body || {};
       if (!CROPS.includes(crop)) return res.status(400).json({ error: 'invalid crop' });
       if (!HORIZONS.includes(horizon)) return res.status(400).json({ error: 'invalid horizon' });
-      if (tooManyOverrides(overrides)) return res.status(400).json({ error: `too many override fields (max ${MAX_OVERRIDE_KEYS})` });
+      const badOverrides = overridesError(overrides, allowedOverrides);
+      if (badOverrides) return res.status(400).json({ error: badOverrides });
 
       const baseRow = findBaseRow(store.reference, crop, marketId);
       if (!baseRow) return res.status(404).json({ error: 'no baseline row for this crop/market' });
 
       const scenario = buildScenario(baseRow, overrides);
+      // No recent price for this market means no forecast at all (see models/index.js).
+      const noForecast = baseRow.log_price == null;
       const diffCols = Object.keys(overrides).filter((c) => !valuesEqual(overrides[c], baseRow[c]));
 
       const asOf = new Date(baseRow.week_start);
@@ -275,7 +294,7 @@ export function buildRouter(store) {
           rmse: err.rmse ?? null,
           wape: err.wape ?? null,
           season: seasonFor(crop, fdate),
-          spark: recentHist.length ? [...recentHist, price] : null,
+          spark: recentHist.length && Number.isFinite(price) ? [...recentHist, price] : null,
           outcomeRange: outcomeRange(h, price),
         };
       });
@@ -283,7 +302,7 @@ export function buildRouter(store) {
       const baselinePred = preds[`base_${horizon}`];
       const scenarioPred = preds[`scenario_${horizon}`];
       const delta = scenarioPred - baselinePred;
-      const deltaPct = baselinePred ? (100 * delta) / baselinePred : 0;
+      const deltaPct = noForecast ? null : baselinePred ? (100 * delta) / baselinePred : 0;
       const err = store.uncertainty[`${crop}_${horizon}w`] || {};
       // This market's OWN backtested accuracy (Script 47), distinct from the
       // crop+horizon-wide figure above -- see the KPI's help text for why
@@ -298,7 +317,7 @@ export function buildRouter(store) {
       const stateWape = marketErr ? marketErr.stateWapeShrunk : null;
       const stateWapeN = marketErr ? marketErr.stateN : null;
 
-      const isolatedEffects = diffCols
+      const isolatedEffects = (noForecast ? [] : diffCols)
         .map((col) => {
           const effect = preds[`isolated_${col}`] - baselinePred;
           const direction = effect > 0 ? 'higher' : 'lower';
@@ -309,7 +328,9 @@ export function buildRouter(store) {
           const rng = store.featureRanges?.[col];
           const nv = Number(scenario[col]);
           const outsideObserved = !!(rng && Number.isFinite(nv) && (nv < rng.min || nv > rng.max));
-          const mechanism = noResponse
+          const mechanism = NOT_APPLIED.includes(col)
+            ? 'Not applied to the forecast: the price effect of onion export policy could not be identified. See the historical analogues.'
+            : noResponse
             ? 'No model response at this horizon: the forecast does not change for this move. '
               + (outsideObserved
                 ? 'The new value lies outside the range the model was trained on, so it cannot respond. '
@@ -320,7 +341,7 @@ export function buildRouter(store) {
             field: col,
             label: FEATURE_INFO[col]?.label || col,
             before: baseRow[col],
-            after: scenario[col],
+            after: NOT_APPLIED.includes(col) ? overrides[col] : scenario[col],
             effect,
             noResponse,
             outsideObserved,
@@ -361,6 +382,7 @@ export function buildRouter(store) {
       const dataWeeksStale = Math.floor((Date.now() - asOf.getTime()) / WEEK_MS);
       const dataQuality = {
         dataWeeksStale,
+        noForecast,
         sufficientHistory: baseRow.sufficient_history ?? null,
         staleReference: baseRow.stale_reference ?? null,
         pctImputedLast52w: baseRow.pct_imputed_last_52w ?? null,
@@ -404,15 +426,16 @@ export function buildRouter(store) {
       });
     } catch (err) {
       console.error(err);
-      res.status(500).json({ error: String(err.message || err) });
+      res.status(500).json({ error: 'internal error' });
     }
   });
 
   // ── Daily disaggregation (PCHIP through the weekly ticker points) ──────
   router.post('/daily-curve', async (req, res) => {
     try {
-      const { crop, marketId, overrides = {} } = req.body;
-      if (tooManyOverrides(overrides)) return res.status(400).json({ error: `too many override fields (max ${MAX_OVERRIDE_KEYS})` });
+      const { crop, marketId, overrides = {} } = req.body || {};
+      const badOverrides = overridesError(overrides, allowedOverrides);
+      if (badOverrides) return res.status(400).json({ error: badOverrides });
       const baseRow = findBaseRow(store.reference, crop, marketId);
       if (!baseRow) return res.status(404).json({ error: 'no baseline row' });
       if (!(crop in store.dailyNoise)) return res.json({ points: [], note: 'no daily-noise factor for this crop' });
@@ -447,7 +470,7 @@ export function buildRouter(store) {
       res.json({ points });
     } catch (err) {
       console.error(err);
-      res.status(500).json({ error: String(err.message || err) });
+      res.status(500).json({ error: 'internal error' });
     }
   });
 

@@ -13,7 +13,7 @@ function activeKinds(overrides, baseRow) {
   return [on('export_banned') && 'ban', on('mep_usd_per_tonne') && 'mep', on('export_duty_pct') && 'duty'].filter(Boolean);
 }
 
-// The forecasting models do not respond to export-policy inputs (see scripts/83_Policy_Analogues.py), so a switched-on export
+// Export-policy switches are not applied to the forecast (backend/src/routes.js, scripts/83_Policy_Analogues.py), so a switched-on export
 // control shows what onion prices actually did around the real dated restrictive actions instead of a model effect.
 export default function PolicyAnalogues({ crop, overrides, baseRow }) {
   const [data, setData] = useState(null);
@@ -39,8 +39,8 @@ export default function PolicyAnalogues({ crop, overrides, baseRow }) {
         Historical analogues — {kinds.map((k) => KIND_LABEL[k].toLowerCase()).join(', ')}
       </p>
       <Alert tone="warning">
-        <b>This is not a model forecast.</b> The forecasting model does not use export-policy inputs, so the scenario price above has not
-        changed. The chart shows what onion prices actually did around real past actions. Policy was set after prices had already
+        <b>This is not a model forecast.</b> Export-policy switches are not applied to the forecast, so the scenario price above has not
+        changed because of them. The chart shows what onion prices actually did around real past actions. Policy was set after prices had already
         risen, the duty, minimum price and ban came in one escalating sequence in 2023, and the price effect of onion export policy
         is not identified in this project, so read these as history, not as what would happen now.
       </Alert>
