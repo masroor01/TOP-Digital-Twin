@@ -65,8 +65,10 @@ if sys.stdout.encoding != 'utf-8':
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT_DIR = os.path.join(BASE, 'Model_Output')
 PANEL_FILE = os.path.join(BASE, 'data', 'agmarknet_weekly', 'top_weekly_panel.csv')
-MARKET_PRED_FILE = os.path.join(OUT_DIR, 'dm_market_level_predictions.csv')
 ABLATION_PRED_FILE = os.path.join(OUT_DIR, 'ablation_predictions.csv')
+# Script 95 points these at the predictions of the deployed method and at its own output folder.
+MARKET_PRED_FILE = os.environ.get('TWIN_EVAL_PRED', os.path.join(OUT_DIR, 'dm_market_level_predictions.csv'))
+OUT_DIR = os.environ.get('TWIN_EVAL_OUT', OUT_DIR)
 
 CROPS = ['tomato', 'onion', 'potato']
 HORIZONS = [1, 4, 13, 26]
@@ -82,30 +84,32 @@ print('\n[1] Loading per-market predictions and raw weekly panel ...')
 preds = pd.read_csv(MARKET_PRED_FILE, parse_dates=['week_start'])
 print(f'    {len(preds):,} rows: {sorted(preds["variant"].unique())} x {sorted(preds["crop"].unique())} x h={sorted(preds["horizon_weeks"].unique())}')
 
-panel = pd.read_csv(PANEL_FILE, usecols=['crop', 'market_id', 'week_start', 'modal_price_weighted'],
-                     parse_dates=['week_start'])
-panel = panel.dropna(subset=['market_id'])
-panel['market_id'] = panel['market_id'].astype(int)
 preds['market_id'] = preds['market_id'].astype(int)
 
 # ---------------------------------------------------------------------------
 # [2] Look up the origin price (price at the week the forecast was actually
 #     made, i.e. horizon weeks before the target week) for every prediction row
 # ---------------------------------------------------------------------------
-print('\n[2] Computing origin dates and looking up origin prices ...')
-# FIXED 2026-10-10: week_start is the ORIGIN week (Script 15 writes test['week_start'], and y_true is the price at
-# week_start + horizon). The earlier version subtracted the horizon again, so the baseline was the price h weeks
-# BEFORE the forecast was made and directional accuracy was overstated.
-preds['origin_date'] = preds['week_start']
+if 'origin_price' not in preds.columns:   # Script 95's file already carries it
+    panel = pd.read_csv(PANEL_FILE, usecols=['crop', 'market_id', 'week_start', 'modal_price_weighted'],
+                         parse_dates=['week_start'])
+    panel = panel.dropna(subset=['market_id'])
+    panel['market_id'] = panel['market_id'].astype(int)
 
-panel_idx = panel.set_index(['crop', 'market_id', 'week_start'])['modal_price_weighted']
-key = pd.MultiIndex.from_frame(preds[['crop', 'market_id', 'origin_date']].rename(columns={'origin_date': 'week_start'}))
-preds['origin_price'] = panel_idx.reindex(key).values
+    print('\n[2] Computing origin dates and looking up origin prices ...')
+    # FIXED 2026-10-10: week_start is the ORIGIN week (Script 15 writes test['week_start'], and y_true is the price at
+    # week_start + horizon). The earlier version subtracted the horizon again, so the baseline was the price h weeks
+    # BEFORE the forecast was made and directional accuracy was overstated.
+    preds['origin_date'] = preds['week_start']
 
-n_before = len(preds)
-preds = preds.dropna(subset=['origin_price'])
-print(f'    matched origin price for {len(preds):,} / {n_before:,} rows '
-      f'({100 * len(preds) / n_before:.1f}%) -- unmatched rows (origin date outside panel coverage) dropped')
+    panel_idx = panel.set_index(['crop', 'market_id', 'week_start'])['modal_price_weighted']
+    key = pd.MultiIndex.from_frame(preds[['crop', 'market_id', 'origin_date']].rename(columns={'origin_date': 'week_start'}))
+    preds['origin_price'] = panel_idx.reindex(key).values
+
+    n_before = len(preds)
+    preds = preds.dropna(subset=['origin_price'])
+    print(f'    matched origin price for {len(preds):,} / {n_before:,} rows '
+          f'({100 * len(preds) / n_before:.1f}%) -- unmatched rows (origin date outside panel coverage) dropped')
 
 # ---------------------------------------------------------------------------
 # [3] Direction of actual vs. predicted change relative to the origin price

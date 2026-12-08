@@ -22,7 +22,9 @@ import numpy as np
 import pandas as pd
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT_JSON = os.path.join(BASE, 'web', 'data', 'regime_outcomes.json')
+PRED_FILE = os.environ.get('TWIN_EVAL_PRED', os.path.join(BASE, 'Model_Output', 'dm_market_level_predictions.csv'))
+OUT_DIR = os.environ.get('TWIN_EVAL_OUT', os.path.join(BASE, 'Model_Output'))
+OUT_JSON = os.path.join(OUT_DIR, 'regime_outcomes.json') if 'TWIN_EVAL_OUT' in os.environ else os.path.join(BASE, 'web', 'data', 'regime_outcomes.json')
 EDGES = [0, 0.8, 1.25, 1.75, 2.5, np.inf]
 LABELS = ['<0.8', '0.8-1.25', '1.25-1.75', '1.75-2.5', '>2.5']
 MIN_WEEKS = 30
@@ -32,7 +34,7 @@ HORIZONS = [1, 4, 13, 26]
 
 
 def load():
-    pred = pd.read_csv(os.path.join(BASE, 'Model_Output', 'dm_market_level_predictions.csv'), parse_dates=['week_start'])
+    pred = pd.read_csv(PRED_FILE, parse_dates=['week_start'])
     pred = pred[pred['variant'] == 'M6'].copy()
     pred['market_id'] = pred['market_id'].astype(float).astype(int)
     fr = []
@@ -119,8 +121,8 @@ def main():
                     rm = rmse[(c, h)]
                     inrmse = (((held['y_true'] - held['y_pred']).abs()) <= rm).mean()
                     cover.append(dict(crop=c, horizon_weeks=h, bucket=rec['bucket'], fold=int(k), n=int(len(held)), coverage_outcome_band=inband, coverage_rmse_band=inrmse))
-    R = pd.DataFrame(rows); R.round(4).to_csv(os.path.join(BASE, 'Model_Output', 'table_regime_outcomes.csv'), index=False)
-    C = pd.DataFrame(cover); C.round(4).to_csv(os.path.join(BASE, 'Model_Output', 'table_outcome_band_coverage.csv'), index=False)
+    R = pd.DataFrame(rows); R.round(4).to_csv(os.path.join(OUT_DIR, 'table_regime_outcomes.csv'), index=False)
+    C = pd.DataFrame(cover); C.round(4).to_csv(os.path.join(OUT_DIR, 'table_outcome_band_coverage.csv'), index=False)
     w = lambda g, col: np.average(g[col], weights=g['n'])
     summ = C.groupby(['crop', 'horizon_weeks']).apply(lambda g: pd.Series({'outcome_band_80%_coverage': w(g, 'coverage_outcome_band'), 'rmse_band_coverage': w(g, 'coverage_rmse_band'), 'folds_buckets': len(g)}), include_groups=False)
     print('Held-out coverage (nominal 80 % for the outcome band; the +- RMSE band is nominally ~68 % if errors were normal):')

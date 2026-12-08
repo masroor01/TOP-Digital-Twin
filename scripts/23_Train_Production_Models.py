@@ -662,6 +662,9 @@ print(f'  Saved: {stale_path}  ({n_stale} crop x feature entries forward-filled)
 # by this issue -- it's already sum-of-squares based, not row-averaged
 # percentages -- so no reason to change its source).
 ablation_path = os.path.join(BASE, 'Model_Output', 'ablation_raw_results.csv')
+# 2026-12-08: the figures below come from LEVEL-target predictions only. Once Script 95 has written the figures for the
+# deployed method (change target in most cells), keep those instead of overwriting them.
+_deployed = os.path.join(BASE, 'Model_Output', 'deployed_method', 'model_uncertainty.json')
 # 2026-10-27: M6 RMSE now comes from the SAME diagnostic run as the per-market predictions (Script 15 with
 # MARKET_LEVEL_DIAGNOSTIC=True, which includes the origin-week price feature). ablation_raw_results.csv (full M0-M9 run)
 # predates that feature until the full run is repeated, so it is only the fallback.
@@ -669,7 +672,11 @@ _dm_raw = os.path.join(BASE, 'Model_Output', 'dm_market_level_raw_results.csv')
 if os.path.exists(_dm_raw):
     ablation_path = _dm_raw
 dm_pred_path = os.path.join(BASE, 'Model_Output', 'dm_market_level_predictions.csv')
-if os.path.exists(ablation_path) and os.path.exists(dm_pred_path):
+if os.path.exists(_deployed):
+    import shutil
+    shutil.copy(_deployed, os.path.join(OUT_DIR, 'model_uncertainty.json'))
+    print('  model_uncertainty.json taken from Model_Output/deployed_method/ (Script 95)')
+elif os.path.exists(ablation_path) and os.path.exists(dm_pred_path):
     ablation = pd.read_csv(ablation_path)
     rmse_by_cell = (ablation[ablation['variant'] == 'M6']
                     .groupby(['crop', 'horizon_weeks'])['RMSE']

@@ -41,7 +41,7 @@ warnings.filterwarnings('ignore')
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', errors='replace')
 
 BASE     = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-AGM_FILE = os.path.join(BASE, 'data', 'agmarknet_weekly', 'top_weekly_panel.csv')
+AGM_FILE = os.environ.get('TWIN_EVAL_PANEL', os.path.join(BASE, 'data', 'agmarknet_weekly', 'top_weekly_panel.csv'))
 CMIE_FILE= os.path.join(BASE, 'data', 'cmie_macro',      'cmie_macro_2017_2025.csv')
 RBI_FILE = os.path.join(BASE, 'data', 'rbi_dbie',        'rbi_dbie_macro_2017_2025.csv')
 PPAC_FILE= os.path.join(BASE, 'data', 'ppac_macro',      'ppac_diesel_lpg_2017_2025.csv')
@@ -51,7 +51,7 @@ COLD_FILE  = os.path.join(BASE, 'data', 'infrastructure', 'cold_storage_by_state
 ROAD_FILE  = os.path.join(BASE, 'data', 'infrastructure', 'road_density_state_annual.csv')
 POLICY_FILE= os.path.join(BASE, 'data', 'policy_trade',   'policy_weekly_features.csv')
 MODEL_DIR  = os.path.join(BASE, 'Model_Output', 'production_models')
-OUT_DIR    = os.path.join(BASE, 'Model_Output')
+OUT_DIR    = os.environ.get('TWIN_EVAL_OUT', os.path.join(BASE, 'Model_Output'))
 os.makedirs(OUT_DIR, exist_ok=True)
 
 CROPS    = ['tomato', 'onion', 'potato']

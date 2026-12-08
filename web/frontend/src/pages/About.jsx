@@ -15,10 +15,10 @@ const LAYERS = [
 ];
 
 const HORIZONS = [
-  { h: '1 week', body: 'Dominated by price momentum — the model tracks what the market is already doing.' },
-  { h: '4 weeks', body: 'Momentum still matters, but the other five layers begin contributing measurably.' },
-  { h: '13 weeks', body: 'Slower-moving fundamentals — infrastructure, macro conditions — start to matter more than recent price alone.' },
-  { h: '26 weeks', body: 'The longest horizon tested, where structural factors carry most of the signal for the crops they matter to.' },
+  { h: '1 week', body: 'Recent price carries the largest share, and no crop beats a no-change guess.' },
+  { h: '4 weeks', body: 'Price still matters most for tomato and potato; weather and macro inputs matter more for onion.' },
+  { h: '13 weeks', body: 'Season and macro conditions gain weight, though price signals remain a large share.' },
+  { h: '26 weeks', body: 'The longest horizon tested, where inputs other than price carry more than half of the model\'s signal.' },
 ];
 
 export default function About() {
@@ -52,9 +52,8 @@ export default function About() {
             <p className="text-[var(--text-secondary)] leading-relaxed mt-4">
               Onion prices have often moved around export bans and duties, but the effect of the policies themselves could not
               be identified, so the simulator does not apply them to the forecast and shows past episodes instead. Tomato is highly perishable, so short-horizon forecasts are mostly about
-              recent momentum, while longer horizons need slower-moving fundamentals. Potato's extensive cold-storage
-              network already smooths out most of what the extra data layers could add, so simpler models hold their
-              own there for longer. The dashboard's what-if simulator is built to make these differences visible,
+              recent momentum, while longer horizons need slower-moving fundamentals. Potato is the hardest of the
+              three: its forecasts do not reliably beat a no-change guess. The dashboard's what-if simulator is built to make these differences visible,
               not hide them behind one number.
             </p>
           </FadeIn>
@@ -107,15 +106,16 @@ export default function About() {
       {/* What the evidence shows */}
       <section className="max-w-3xl mx-auto px-5 py-10">
         <FadeIn>
-          <SectionLabel>What the evidence shows (re-run 26 November 2026)</SectionLabel>
+          <SectionLabel>What the evidence shows (rescored 8 December 2026)</SectionLabel>
         </FadeIn>
         <div className="grid grid-cols-1 gap-3 mt-3">
           {[
-            ['Forecast skill depends on the horizon', 'Against a no-change guess, tomato error is about 34 % and 40 % lower at 13 and 26 weeks; onion 6 % and 15 % lower. At one week no crop beats the guess, and potato does not reliably beat it within 26 weeks. Since 27 October 2026 the models also see the latest price, which cut one-week error by a third or more but not below the no-change guess.'],
-            ['Beats classical methods at long range', 'At 13 and 26 weeks the model has lower error than the best of persistence, seasonal naive, a 4-week moving average and ARIMA in 4 of 6 crop-horizon cells: tomato and onion at both horizons. Potato is behind at both (compared on the same five test years and market-weeks; corrected on 26 November 2026).'],
-            ['Price crises: medium-range warning, not week-ahead precision', 'In four documented episodes the model had far lower error than a no-change guess at 13 weeks in three (tomato 2023: 25 % vs 158 %; onion 2023–24: 23 % vs 51 %; potato crash 2025: 36 % vs 57 %), and was worse in the 2024 potato spike.'],
-            ['Extra data layers: indicated, not certified', 'They lower error in many tomato and onion cells, and they carry most of the signal at long horizons, but no layer passes the strict yearly-fold test (five test years can certify only a 5-of-5 sweep). Averaged over five random seeds, the El Niño layer passes in two of twelve cells, one of them unstable; that is about what chance could give, so it is not claimed.'],
-            ['Early-warning decisions', 'For tomato and potato spikes, models trained directly on the event (a +30 % rise within 13 weeks) with calibrated probabilities make better alarms than a price forecast; for onion neither gives a useful alarm. A pre-registered test found no reliable decision benefit from the data layers, so we do not claim one. Onion is being confirmed on new weeks.'],
+            ['Forecast skill depends on the horizon', 'Against a no-change guess, average error is about a third lower for tomato at 13 and 26 weeks, and 8 % and 25 % lower for onion. For potato it is 3 % and 16 % lower, but ahead in only 2 and 4 of the five test years. At one week no crop beats the guess.'],
+            ['Results vary from year to year', 'In 2026 so far, the 26-week forecasts for tomato (23 % worse) and potato (48 % worse) did not beat the no-change guess.'],
+            ['Beats classical methods at long range', 'At 13 and 26 weeks the average error is below the best of persistence, seasonal naive, a 4-week moving average and ARIMA in all 6 crop-horizon cells. Potato at 13 weeks is the weakest: a narrow margin, ahead in 2 of 5 years.'],
+            ['Price crises: medium-range warning, not week-ahead precision', 'In four documented episodes the model had lower error than a no-change guess at 13 weeks in all four (tomato 2023: 25 % vs 158 %; onion 2023–24: 26 % vs 51 %; potato spike 2024: 17 % vs 27 %; potato crash 2025: 21 % vs 57 %). At one week the difference was small.'],
+            ['Extra data layers: indicated, not certified', 'In the 26 November tests, run with the earlier price-level models, the layers lowered error in many tomato and onion cells, but no layer passed the strict yearly-fold test (five test years can certify only a 5-of-5 sweep).'],
+            ['Early-warning decisions', 'Also from the earlier tests: for tomato and potato spikes, models trained directly on the event (a +30 % rise within 13 weeks) with calibrated probabilities made better alarms than a price forecast; for onion neither gave a useful alarm. A pre-registered test found no reliable decision benefit from the data layers. Onion is being confirmed on new weeks.'],
           ].map(([t, b], i) => (
             <FadeIn key={t} delay={0.04 * i}>
               <Card className="p-4" accent="var(--brand)">
@@ -136,7 +136,8 @@ export default function About() {
               <li>Scenario results are <b>model sensitivities, not causal estimates</b>. Two quasi-experimental designs for the price effect of onion export policy failed their placebo and pre-trend checks, so no causal magnitude is claimed.</li>
               <li>The model is <b>not a week-ahead trading signal</b>.</li>
               <li>Forecast accuracy is reported as typical error (WAPE) by crop and horizon; the dashboard's "Model Accuracy" is 100 minus that error.</li>
-              <li>All tests were run on unseen years with training and validation rows chosen by forecast-target date; results were repeated across random seeds to separate real effects from noise.</li>
+              <li>All tests were run on unseen years with training and validation rows chosen by forecast-target date.</li>
+              <li>Most models now predict the <b>change</b> from the current price. That method was chosen using the same test years that score it, so its figures <b>lean optimistic</b>. They also describe the method, not the particular model fitted this week.</li>
             </ul>
           </Card>
         </FadeIn>
