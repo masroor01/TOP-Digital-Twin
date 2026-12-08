@@ -116,7 +116,7 @@ export default function SimulationTab({ sim, crop, market, marketId, overrides, 
             <Metric label={`Horizon ${t.horizon}W · ${fmtDate(t.date)}`} value={fmtRs(t.price, { perQ: true })} sub={fmtRsKg(t.price)}
               spark={t.spark} sparkColor={cropColor} accent={cropColor}
               icon={<CropBadge crop={crop} icon={CROP_ICON[crop]} color={cropColor} size="sm" />}
-              help={t.rmse ? `±₹${Math.round(t.rmse).toLocaleString()} (${t.wape.toFixed(0)}% WAPE)` : ''} />
+              help={!dq.noForecast && t.rmse ? `±₹${Math.round(t.rmse).toLocaleString()} (${t.wape.toFixed(0)}% WAPE)` : ''} />
             {new Date(t.date).getTime() + 7 * 86400000 <= Date.now() && (
               <div className="text-center mb-1"><Badge>⏱ This week has already passed</Badge></div>
             )}
@@ -127,7 +127,7 @@ export default function SimulationTab({ sim, crop, market, marketId, overrides, 
             )}
             {(() => {
               const rel = reliability.find((r) => r.crop === crop && r.horizon_weeks === t.horizon);
-              if (!rel || rel.beats_no_change) return null;
+              if (dq.noForecast || !rel || rel.beats_no_change) return null;
               return (
                 <div className="text-center mt-1" title={`Backtest 2022–26: this forecast was ${Math.abs(rel.skill_vs_no_change).toFixed(1)} points worse than simply carrying the last price forward (skill ${rel.skill_vs_no_change.toFixed(1)}). Use the last observed price as the safer reference at this horizon.`}>
                   <Badge tone="up">≈ No better than no-change</Badge>
@@ -157,7 +157,7 @@ export default function SimulationTab({ sim, crop, market, marketId, overrides, 
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4">
         <Metric label={`Baseline`} value={fmtRs(kpis.baseline, { perQ: true })} sub={fmtRsKg(kpis.baseline)} help="Unmodified baseline model projection." />
         <Metric label={`Scenario`} value={fmtRs(kpis.scenario, { perQ: true })} sub={fmtRsKg(kpis.scenario)}
-          delta={`${fmtRs(kpis.delta)} (${fmtPct(kpis.deltaPct)})`} deltaTone={deltaTone}
+          delta={dq.noForecast ? undefined : `${fmtRs(kpis.delta)} (${fmtPct(kpis.deltaPct)})`} deltaTone={deltaTone}
           help="Model projection with active scenario modifier inputs." />
         <Metric label="Latest Mandi Price"
           value={kpis.lastObservedPrice != null ? fmtRs(kpis.lastObservedPrice, { perQ: true }) : 'N/A'}
@@ -165,56 +165,60 @@ export default function SimulationTab({ sim, crop, market, marketId, overrides, 
             ? `${fmtRsKg(kpis.lastObservedPrice)}${kpis.lastObservedDate ? ` · week of ${fmtDate(kpis.lastObservedDate, { year: true })}` : ''}`
             : undefined}
           help="Most recent non-imputed trade price reported from the mandi." />
-        <Metric label="Model Accuracy" value={kpis.wape != null ? `~${Math.max(0, 100 - kpis.wape).toFixed(0)}%` : 'N/A'}
-          delta={
-            kpis.marketWape != null
-              ? `This market: ~${Math.max(0, 100 - kpis.marketWape).toFixed(0)}%` +
-                (kpis.stateWape != null ? ` · State: ~${Math.max(0, 100 - kpis.stateWape).toFixed(0)}%` : '') +
-                ` (${kpis.marketWapeN}wk history)`
-              : 'This market: not enough backtest history'
-          }
-          icon={
-            <InfoButton title="How accuracy is calculated">
-              <p>
-                Three figures below, each a different level of pooling — they can legitimately differ from
-                one another.
-              </p>
-              <p>
-                <b>Crop-wide (main number{kpis.wape != null ? `, ~${Math.max(0, 100 - kpis.wape).toFixed(0)}%` : ''}):</b>{' '}
-                100% − WAPE from the shared model's validated backtest across <i>every</i> market of this crop at this
-                horizon (WAPE = total absolute error ÷ total actual value — more robust than a plain average of
-                percentage errors, since one oddly-low-price week can't distort it the way it would a simple average).
-                One model serves all markets, so this is identical no matter which market is selected.
-              </p>
-              <p>
-                <b>State{market?.state ? ` (${market.state})` : ''}
-                {kpis.stateWape != null ? `, ~${Math.max(0, 100 - kpis.stateWape).toFixed(0)}%` : ''}:</b>{' '}
-                this state's own backtested accuracy, pooling every market in it
-                {kpis.stateWapeN != null ? ` (${kpis.stateWapeN} backtested weeks)` : ''}. Blended ("shrunk") toward
-                the crop-wide figure when the state has too little history to trust on its own.
-              </p>
-              <p>
-                <b>This market{market?.market ? ` (${market.market})` : ''}
-                {kpis.marketWape != null ? `, ~${Math.max(0, 100 - kpis.marketWape).toFixed(0)}%` : ''}:</b>{' '}
-                this specific market's own backtested accuracy
-                {kpis.marketWapeN != null ? ` (${kpis.marketWapeN} backtested weeks` : ''}
-                {kpis.marketWapeRaw != null ? `, raw un-blended figure ~${Math.max(0, 100 - kpis.marketWapeRaw).toFixed(0)}%)` : kpis.marketWapeN != null ? ')' : ''}.
-                Blended toward its <i>state's</i> estimate (not straight to the crop-wide one) when this market's own
-                history is thin — so a market with little data still shows a trustworthy number instead of a noisy
-                or hidden one.
-              </p>
-              <p className="text-[var(--text-secondary)] italic opacity-80">
-                Why shrinkage: a market backtested on only a few weeks can show a wildly noisy raw accuracy by chance.
-                Blending it toward its state (and the state toward the crop) pulls thin-data estimates toward a more
-                reliable parent average, weighted by how much data each level actually has.
-              </p>
-            </InfoButton>
-          }
-          help={kpis.wape != null
-            ? `100% - WAPE (${kpis.wape.toFixed(0)}%), validated across every market for this crop+horizon — one shared model serves all markets, so this figure is the same regardless of which market is selected. "This market" and "State" below are this market's and its state's own backtested accuracy (Script 47), each shrinkage-blended toward its parent level to stay reliable even with thin history` +
-              (kpis.marketWapeRaw != null ? ` (this market's raw, un-blended figure: ~${Math.max(0, 100 - kpis.marketWapeRaw).toFixed(0)}%)` : '') +
-              ` — these can differ meaningfully from the crop-wide figure.`
-            : ''} />
+        {dq.noForecast ? (
+          <Metric label="Model Accuracy" value="N/A" help="There is no forecast for this market, so there is no accuracy to show." />
+        ) : (
+          <Metric label="Model Accuracy" value={kpis.wape != null ? `~${Math.max(0, 100 - kpis.wape).toFixed(0)}%` : 'N/A'}
+            delta={
+              kpis.marketWape != null
+                ? `This market: ~${Math.max(0, 100 - kpis.marketWape).toFixed(0)}%` +
+                  (kpis.stateWape != null ? ` · State: ~${Math.max(0, 100 - kpis.stateWape).toFixed(0)}%` : '') +
+                  ` (${kpis.marketWapeN}wk history)`
+                : 'This market: not enough backtest history'
+            }
+            icon={
+              <InfoButton title="How accuracy is calculated">
+                <p>
+                  Three figures below, each a different level of pooling — they can legitimately differ from
+                  one another.
+                </p>
+                <p>
+                  <b>Crop-wide (main number{kpis.wape != null ? `, ~${Math.max(0, 100 - kpis.wape).toFixed(0)}%` : ''}):</b>{' '}
+                  100% − WAPE from the shared model's validated backtest across <i>every</i> market of this crop at this
+                  horizon (WAPE = total absolute error ÷ total actual value — more robust than a plain average of
+                  percentage errors, since one oddly-low-price week can't distort it the way it would a simple average).
+                  One model serves all markets, so this is identical no matter which market is selected.
+                </p>
+                <p>
+                  <b>State{market?.state ? ` (${market.state})` : ''}
+                  {kpis.stateWape != null ? `, ~${Math.max(0, 100 - kpis.stateWape).toFixed(0)}%` : ''}:</b>{' '}
+                  this state's own backtested accuracy, pooling every market in it
+                  {kpis.stateWapeN != null ? ` (${kpis.stateWapeN} backtested weeks)` : ''}. Blended ("shrunk") toward
+                  the crop-wide figure when the state has too little history to trust on its own.
+                </p>
+                <p>
+                  <b>This market{market?.market ? ` (${market.market})` : ''}
+                  {kpis.marketWape != null ? `, ~${Math.max(0, 100 - kpis.marketWape).toFixed(0)}%` : ''}:</b>{' '}
+                  this specific market's own backtested accuracy
+                  {kpis.marketWapeN != null ? ` (${kpis.marketWapeN} backtested weeks` : ''}
+                  {kpis.marketWapeRaw != null ? `, raw un-blended figure ~${Math.max(0, 100 - kpis.marketWapeRaw).toFixed(0)}%)` : kpis.marketWapeN != null ? ')' : ''}.
+                  Blended toward its <i>state's</i> estimate (not straight to the crop-wide one) when this market's own
+                  history is thin — so a market with little data still shows a trustworthy number instead of a noisy
+                  or hidden one.
+                </p>
+                <p className="text-[var(--text-secondary)] italic opacity-80">
+                  Why shrinkage: a market backtested on only a few weeks can show a wildly noisy raw accuracy by chance.
+                  Blending it toward its state (and the state toward the crop) pulls thin-data estimates toward a more
+                  reliable parent average, weighted by how much data each level actually has.
+                </p>
+              </InfoButton>
+            }
+            help={kpis.wape != null
+              ? `100% - WAPE (${kpis.wape.toFixed(0)}%), validated across every market for this crop+horizon — one shared model serves all markets, so this figure is the same regardless of which market is selected. "This market" and "State" below are this market's and its state's own backtested accuracy (Script 47), each shrinkage-blended toward its parent level to stay reliable even with thin history` +
+                (kpis.marketWapeRaw != null ? ` (this market's raw, un-blended figure: ~${Math.max(0, 100 - kpis.marketWapeRaw).toFixed(0)}%)` : '') +
+                ` — these can differ meaningfully from the crop-wide figure.`
+              : ''} />
+        )}
       </div>
 
       <PolicyAnalogues crop={crop} overrides={overrides || {}} baseRow={sim.baseRow} />
