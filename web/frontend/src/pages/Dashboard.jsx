@@ -150,7 +150,7 @@ export default function Dashboard() {
           </div>
 
           <p className="text-xs text-[var(--text-secondary)] mb-3">
-            Against a no-change guess the models do better for tomato from 4 weeks and for onion from 13 weeks; potato is not reliable, and at one week no crop beats it. Rescored 8 Dec 2026 (see About).
+            Against a no-change guess the models do better for tomato from 4 weeks and for onion at 26 weeks (onion at 13 weeks is marginal); potato is not reliable, and at one week no crop beats it. On the latest two years (2025–26) only tomato and onion at 26 weeks stayed ahead. Rescored 8 Dec 2026 (see About).
           </p>
           {simError && <Alert tone="error">Simulation error: {simError}</Alert>}
           {!meta || !market ? (

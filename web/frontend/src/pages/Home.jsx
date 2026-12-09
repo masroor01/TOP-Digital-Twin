@@ -29,10 +29,10 @@ const FEATURES = [
 ];
 
 const EVIDENCE = [
-  { big: '13–26 wk', label: 'Where it helps', body: 'Tomato error is about a third below a no-change guess at 3 and 6 months; onion 8 % and 25 % below.' },
+  { big: '13–26 wk', label: 'Where it helps', body: 'Tomato error is about a third below a no-change guess at 3 and 6 months (2022–26). Onion is 25 % below at 6 months; at 3 months its gain is small and absent in the latest two years.' },
   { big: '6 of 6', label: 'Beats classical methods', body: 'Long-horizon cells where the average error is below the best of four classical benchmarks. For potato at 13 weeks the margin is small and holds in only 2 of 5 years.' },
   { big: 'Not 1 week', label: 'Where it does not', body: 'At one week ahead no crop beats a no-change guess. This is a planning tool, not a next-week trading signal.' },
-  { big: '2022–2026', label: 'Tested on unseen years', body: 'Five rolling test years. Results vary by year: in 2026 so far the 6-month forecasts for tomato and potato were worse than the guess.' },
+  { big: '2022–2026', label: 'Tested on unseen years', body: 'Five rolling test years. With the method chosen on 2022–24 and scored on 2025–26, only tomato (4 to 26 weeks) and onion at 6 months stayed ahead of the guess; potato did not. In 2026 so far the 6-month forecasts for tomato and potato were worse than the guess.' },
 ];
 
 const LAYERS = [
