@@ -34,10 +34,12 @@ function overridesError(overrides, allowed) {
   return null;
 }
 
-// Export-policy switches are NOT applied to the forecast: their price effect is not identified (one escalating episode;
+// Export-policy inputs are NOT applied to any forecast: their price effect is not identified (one escalating episode;
 // Scripts 66-68 and 83), and the page shows historical analogues instead. Models retrained from 4 Dec 2026 do split on
-// these columns, so this has to be enforced here rather than assumed.
+// these columns, so they are held at zero here, for a user's switch AND for a restriction already in force in the latest
+// data (which would otherwise move the baseline: up to about 27% down on the 26-week onion forecast under a ban).
 const NOT_APPLIED = ['export_banned', 'mep_usd_per_tonne', 'export_duty_pct'];
+const HELD_AT_ZERO = Object.fromEntries(NOT_APPLIED.map((k) => [k, 0]));
 
 // FIXED 2026-09-02 (audit finding): /multi-history's marketIds query param
 // had no cap, unlike every other list-type input in this file -- a
@@ -59,8 +61,7 @@ const ROLLING_DERIVED = {
   modis_lst_mean: [['modis_lst_mean_roll4', 4, false]],
 };
 function buildScenario(baseRow, overrides) {
-  const applied = Object.fromEntries(Object.entries(overrides).filter(([k]) => !NOT_APPLIED.includes(k)));
-  const scenario = { ...baseRow, ...applied };
+  const scenario = { ...baseRow, ...overrides, ...HELD_AT_ZERO };
   for (const [raw, derived] of Object.entries(ROLLING_DERIVED)) {
     const nv = Number(overrides[raw]), bv = Number(baseRow[raw]);
     if (overrides[raw] === undefined || !Number.isFinite(nv) || !Number.isFinite(bv) || nv === bv) continue;
@@ -250,6 +251,7 @@ export function buildRouter(store) {
       if (!baseRow) return res.status(404).json({ error: 'no baseline row for this crop/market' });
 
       const scenario = buildScenario(baseRow, overrides);
+      const baseline = buildScenario(baseRow, {}); // every forecast goes through buildScenario, so none sees export policy
       // No recent price for this market means no forecast at all (see models/index.js).
       const noForecast = baseRow.log_price == null;
       const diffCols = Object.keys(overrides).filter((c) => !valuesEqual(overrides[c], baseRow[c]));
@@ -260,7 +262,7 @@ export function buildRouter(store) {
       // round-trip to the inference service.
       const items = [];
       for (const h of HORIZONS) {
-        items.push({ id: `base_${h}`, crop, horizon: h, features: baseRow });
+        items.push({ id: `base_${h}`, crop, horizon: h, features: baseline });
         items.push({ id: `scenario_${h}`, crop, horizon: h, features: scenario });
       }
       for (const col of diffCols) {
