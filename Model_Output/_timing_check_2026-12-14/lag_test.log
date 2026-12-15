@@ -1,0 +1,121 @@
+=================================================================
+SCRIPT 23: TRAIN PRODUCTION MODELS (M6, for dashboard)
+=================================================================
+
+[1] Loading panel + all layers ...
+  Panel joined: 541,951 rows x 69 columns
+
+[2] Engineering features ...
+  M6 feature list: 89 candidate columns
+potato rows 42567 features 86 lagged: macro 18 wages 2 satellite 12
+potato 1 1 level trees 87 1s
+potato 1 1 delta trees 69 1s
+potato 1 2 level trees 50 1s
+potato 1 2 delta trees 21 1s
+potato 1 3 level trees 97 1s
+potato 1 3 delta trees 1 0s
+potato 1 4 level trees 228 3s
+potato 1 4 delta trees 15 1s
+potato 1 5 level trees 146 2s
+potato 1 5 delta trees 205 3s
+potato 4 1 level trees 32 1s
+potato 4 1 delta trees 1 0s
+potato 4 2 level trees 29 1s
+potato 4 2 delta trees 1 1s
+potato 4 3 level trees 269 3s
+potato 4 3 delta trees 4 1s
+potato 4 4 level trees 132 2s
+potato 4 4 delta trees 4 1s
+potato 4 5 level trees 178 3s
+potato 4 5 delta trees 4 1s
+potato 13 1 level trees 9 1s
+potato 13 1 delta trees 5 1s
+potato 13 2 level trees 34 1s
+potato 13 2 delta trees 85 1s
+potato 13 3 level trees 24 1s
+potato 13 3 delta trees 114 2s
+potato 13 4 level trees 147 2s
+potato 13 4 delta trees 4 1s
+potato 13 5 level trees 8 1s
+potato 13 5 delta trees 5 1s
+potato 26 1 level trees 19 1s
+potato 26 1 delta trees 1 0s
+potato 26 2 level trees 30 1s
+potato 26 2 delta trees 175 2s
+potato 26 3 level trees 56 1s
+potato 26 3 delta trees 303 3s
+potato 26 4 level trees 118 2s
+potato 26 4 delta trees 103 2s
+potato 26 5 level trees 4 1s
+potato 26 5 delta trees 6 1s
+saved C:\Users\masro\AppData\Local\Temp\claude\4fc853ee46bb52da\2ded0c82-f5ea-4057-86aa-a3f012015a0c\scratchpad\lag_preds_potato.parquet
+onion rows 182118 features 86 lagged: macro 18 wages 2 satellite 12
+onion 1 1 level trees 71 2s
+onion 1 1 delta trees 1 1s
+onion 1 2 level trees 111 3s
+onion 1 2 delta trees 2 1s
+onion 1 3 level trees 69 2s
+onion 1 3 delta trees 47 2s
+onion 1 4 level trees 82 3s
+onion 1 4 delta trees 4 1s
+onion 1 5 level trees 63 3s
+onion 1 5 delta trees 1 2s
+onion 4 1 level trees 52 2s
+onion 4 1 delta trees 2 1s
+onion 4 2 level trees 163 3s
+onion 4 2 delta trees 19 1s
+onion 4 3 level trees 91 2s
+onion 4 3 delta trees 45 2s
+onion 4 4 level trees 57 2s
+onion 4 4 delta trees 80 3s
+onion 4 5 level trees 42 2s
+onion 4 5 delta trees 1 2s
+onion 13 1 level trees 70 2s
+onion 13 1 delta trees 270 4s
+onion 13 2 level trees 193 3s
+onion 13 2 delta trees 9 1s
+onion 13 3 level trees 48 2s
+onion 13 3 delta trees 53 2s
+onion 13 4 level trees 145 3s
+onion 13 4 delta trees 58 2s
+onion 13 5 level trees 16 1s
+onion 13 5 delta trees 2 1s
+onion 26 1 level trees 17 1s
+onion 26 1 delta trees 27 1s
+onion 26 2 level trees 311 4s
+onion 26 2 delta trees 24 1s
+onion 26 3 level trees 23 1s
+onion 26 3 delta trees 164 3s
+onion 26 4 level trees 147 3s
+onion 26 4 delta trees 389 6s
+onion 26 5 level trees 5 1s
+onion 26 5 delta trees 7 1s
+saved C:\Users\masro\AppData\Local\Temp\claude\4fc853ee46bb52da\2ded0c82-f5ea-4057-86aa-a3f012015a0c\scratchpad\lag_preds_onion.parquet
+tomato rows 310345 features 86 lagged: macro 18 wages 2 satellite 12
+tomato 1 1 level trees 164 4s
+tomato 1 1 delta trees 29 2s
+tomato 1 2 level trees 62 3s
+tomato 1 2 delta trees 8 2s
+tomato 1 3 level trees 123 4s
+tomato 1 3 delta trees 52 3s
+tomato 1 4 level trees 71 4s
+tomato 1 4 delta trees 56 4s
+tomato 1 5 level trees 130 6s
+tomato 1 5 delta trees 5 3s
+tomato 4 1 level trees 129 3s
+tomato 4 2 level trees 18 2s
+tomato 4 3 level trees 136 5s
+tomato 4 4 level trees 200 7s
+tomato 4 5 level trees 175 7s
+tomato 13 1 level trees 71 3s
+tomato 13 2 level trees 10 2s
+tomato 13 3 level trees 67 3s
+tomato 13 4 level trees 193 6s
+tomato 13 5 level trees 37 4s
+tomato 26 1 level trees 140 3s
+tomato 26 2 level trees 11 2s
+tomato 26 3 level trees 51 3s
+tomato 26 4 level trees 159 5s
+tomato 26 5 level trees 117 5s
+saved C:\Users\masro\AppData\Local\Temp\claude\4fc853ee46bb52da\2ded0c82-f5ea-4057-86aa-a3f012015a0c\scratchpad\lag_preds_tomato.parquet
+DONE
