@@ -1,4 +1,4 @@
-# -*- coding: utf-8 -*-
+﻿# -*- coding: utf-8 -*-
 """
 Script 84 -- every number quoted in manuscript Section 2 ("Study area and data"), recomputed from the current per-crop weekly panels
 (data/agmarknet_weekly/{tomato,onion,potato}_weekly_panel.csv, tracked and refreshed by the weekly workflow) and the layer files.
@@ -26,6 +26,9 @@ def load_panel():
     p = pd.concat(fr, ignore_index=True)
     p['state'] = p['state'].replace({'Keralam': 'Kerala'})
     p['market_id'] = p['market_id'].astype(float).astype(int)
+    cut = os.environ.get('TWIN_PANEL_CUTOFF')   # pin the panel to a week (the manuscript uses 2026-11-02)
+    if cut:
+        p = p[p.week_start <= cut].copy()
     return p
 
 
