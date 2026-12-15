@@ -141,7 +141,7 @@ export default function SimulationTab({ sim, crop, market, marketId, overrides, 
       <RegimeNotice regime={sim.regime} horizon={horizon} />
       <p className="text-xs text-[var(--text-secondary)] mb-2">
         Scenario results are model sensitivities, not causal estimates of what a policy or shock would actually do.
-        {crop === 'onion' && ' The export ban, minimum export price and export duty are not applied to the forecast, because their price effect could not be identified; switching one on shows historical analogues below instead.'}
+        {crop === 'onion' && ' The export ban, minimum export price and export duty are not applied to the forecast, even when one is in force, because their price effect could not be identified; switching one on shows historical analogues below instead.'}
       </p>
       {(() => {
         const flat = (sim.isolatedEffects || []).filter((e) => e.noResponse && !String(e.field).startsWith('export_') && e.field !== 'mep_usd_per_tonne');

@@ -61,18 +61,15 @@ export function seasonFor(crop, date) {
 export const FEATURE_INFO = {
   export_banned: {
     label: 'Export Ban in Effect',
-    help: "When ON, the government prohibits exporting this crop abroad (e.g. India's Dec 2023-May 2024 onion export ban). The strongest policy lever — it forces all supply to stay in the domestic market.",
-    mechanism: 'An export ban keeps supply that would have gone abroad inside domestic markets, which tends to push domestic prices {dir}. Historically this has mainly mattered for onion — tomato and potato have had no significant export-ban history to learn from.',
+    help: "When ON, the government prohibits exporting this crop abroad (e.g. India's Dec 2023-May 2024 onion export ban). Not applied to the forecast, even while a ban is in force, because its price effect could not be identified. Switching it on shows what prices did after past bans.",
   },
   mep_usd_per_tonne: {
     label: 'Minimum Export Price (USD/t)',
-    help: 'The floor price (USD/tonne) below which exporters may not sell abroad. A softer alternative to an outright ban — raising it prices exports out of the international market without banning them.',
-    mechanism: 'A higher MEP discourages exports by making them less price-competitive abroad, which — like a ban — tends to keep more supply at home and push domestic prices {dir}.',
+    help: 'The floor price (USD/tonne) below which exporters may not sell abroad; a softer measure than an outright ban. Not applied to the forecast, even while one is in force, because its price effect could not be identified.',
   },
   export_duty_pct: {
     label: 'Export Duty (%)',
-    help: 'A tax (% of value) on exported goods, e.g. the 40% onion export duty imposed in Aug 2023. Raises the cost of exporting, discouraging outbound shipments similarly to a higher MEP.',
-    mechanism: 'A higher export duty raises the cost of shipping abroad, discouraging exports and tending to push domestic prices {dir}.',
+    help: 'A tax (% of value) on exported goods, e.g. the 40% onion export duty imposed in Aug 2023. Not applied to the forecast, even while one is in force, because its price effect could not be identified.',
   },
   market_intervention_flag: {
     label: 'Market Intervention This Week',

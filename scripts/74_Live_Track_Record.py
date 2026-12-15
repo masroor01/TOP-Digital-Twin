@@ -92,6 +92,9 @@ def main():
                     if not cols:
                         continue
                     X = pd.DataFrame([{c: row.get(c, 0) for c in cols} for _, row in r.iterrows()])
+                    # the site never applies export policy to a forecast (web/backend/src/routes.js NOT_APPLIED),
+                    # so the replay of what was shown must not either
+                    X[[c for c in ('export_banned', 'mep_usd_per_tonne', 'export_duty_pct') if c in X.columns]] = 0
                     pred = np.expm1(restore_log_price(modes_at_sha, key, model.predict(X), X))
                     d = r[['crop', 'market_id', 'market', 'state', 'week_start', 'last_observed_price', 'sufficient_history', 'stale_reference']].copy()
                     d = d.rename(columns={'week_start': 'origin_week'})
