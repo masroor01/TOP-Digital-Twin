@@ -1,0 +1,37 @@
+crop,side,horizon_weeks,comparison,V_a,V_b,diff,ci90_lo,ci90_hi,ci_above_zero,lay_beats_m0e_folds,n_folds
+onion,crash,13,LAY minus M0E,0.0252,0.0051,0.0201,0.0085,0.0348,True,5,5
+onion,crash,13,LAY minus best naive (seasonal),0.0252,-0.0868,0.112,0.0853,0.166,True,5,5
+onion,crash,13,LAY minus M6reg,0.0252,-0.032,0.0572,0.0292,0.099,True,5,5
+onion,crash,13,M0E minus M6reg,0.0051,-0.032,0.0371,0.0137,0.0699,True,5,5
+onion,crash,13,EXPLORATORY probability rule: LAY_prob minus M0E_prob,0.5613,0.4339,0.1274,0.0166,0.3015,True,3,5
+onion,crash,13,EXPLORATORY probability rule: LAY_prob minus M6reg (capacity),0.5613,-0.032,0.5932,0.4238,0.9761,True,3,5
+onion,spike,13,LAY minus M0E,-0.897,-0.8845,-0.0126,-0.0648,0.0287,False,2,5
+onion,spike,13,LAY minus best naive (seasonal),-0.897,-0.9633,0.0663,0.0097,0.1245,True,2,5
+onion,spike,13,LAY minus M6reg,-0.897,-0.8712,-0.0258,-0.079,0.0123,False,2,5
+onion,spike,13,M0E minus M6reg,-0.8845,-0.8712,-0.0132,-0.0465,0.0179,False,2,5
+onion,spike,13,EXPLORATORY probability rule: LAY_prob minus M0E_prob,-0.7135,-0.6797,-0.0337,-0.2578,0.1474,False,2,5
+onion,spike,13,EXPLORATORY probability rule: LAY_prob minus M6reg (capacity),-0.7135,-0.8712,0.1578,-0.2298,0.6751,False,2,5
+potato,crash,13,LAY minus M0E,0.0646,0.0328,0.0318,0.0102,0.0691,True,5,5
+potato,crash,13,LAY minus best naive (seasonal),0.0646,-0.007,0.0717,0.0505,0.127,True,5,5
+potato,crash,13,LAY minus M6reg,0.0646,0.0023,0.0623,0.0319,0.1236,True,5,5
+potato,crash,13,M0E minus M6reg,0.0328,0.0023,0.0305,-0.0097,0.082,False,5,5
+potato,crash,13,EXPLORATORY probability rule: LAY_prob minus M0E_prob,0.3905,0.4333,-0.0428,-0.124,0.0103,False,2,5
+potato,crash,13,EXPLORATORY probability rule: LAY_prob minus M6reg (capacity),0.3905,0.0023,0.3881,0.1231,0.8466,True,2,5
+potato,spike,13,LAY minus M0E,0.0916,0.0933,-0.0017,-0.0157,0.0107,False,2,5
+potato,spike,13,LAY minus best naive (seasonal),0.0916,0.0292,0.0624,0.0329,0.1092,True,2,5
+potato,spike,13,LAY minus M6reg,0.0916,0.0621,0.0295,0.001,0.0722,True,2,5
+potato,spike,13,M0E minus M6reg,0.0933,0.0621,0.0312,-0.0023,0.0785,False,2,5
+potato,spike,13,EXPLORATORY probability rule: LAY_prob minus M0E_prob,0.4507,0.4714,-0.0207,-0.1072,0.0478,False,2,5
+potato,spike,13,EXPLORATORY probability rule: LAY_prob minus M6reg (capacity),0.4507,0.0621,0.3886,0.1091,0.8408,True,2,5
+tomato,crash,13,LAY minus M0E,-0.4018,-0.3812,-0.0206,-0.0431,-0.0051,False,1,5
+tomato,crash,13,LAY minus best naive (seasonal),-0.4018,-0.5931,0.1913,0.1448,0.2469,True,1,5
+tomato,crash,13,LAY minus M6reg,-0.4018,-0.4358,0.034,0.0153,0.0515,True,1,5
+tomato,crash,13,M0E minus M6reg,-0.3812,-0.4358,0.0546,0.0379,0.0734,True,1,5
+tomato,crash,13,EXPLORATORY probability rule: LAY_prob minus M0E_prob,0.1176,0.2131,-0.0955,-0.1853,-0.0212,False,1,5
+tomato,crash,13,EXPLORATORY probability rule: LAY_prob minus M6reg (capacity),0.1176,-0.4358,0.5534,0.1527,1.0528,True,1,5
+tomato,spike,13,LAY minus M0E,-0.5705,-0.5117,-0.0588,-0.1003,-0.024,False,0,5
+tomato,spike,13,LAY minus best naive (seasonal),-0.5705,-0.7689,0.1984,0.1411,0.2565,True,0,5
+tomato,spike,13,LAY minus M6reg,-0.5705,-0.5421,-0.0284,-0.0644,0.0019,False,0,5
+tomato,spike,13,M0E minus M6reg,-0.5117,-0.5421,0.0304,0.0169,0.0445,True,0,5
+tomato,spike,13,EXPLORATORY probability rule: LAY_prob minus M0E_prob,0.2166,0.3339,-0.1174,-0.2183,-0.0268,False,1,5
+tomato,spike,13,EXPLORATORY probability rule: LAY_prob minus M6reg (capacity),0.2166,-0.5421,0.7586,0.3111,1.4162,True,1,5

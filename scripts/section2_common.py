@@ -20,6 +20,9 @@ def load_panel():
     p = pd.concat(fr, ignore_index=True)
     p['state'] = p['state'].replace({'Keralam': 'Kerala'})
     p['market_id'] = p['market_id'].astype(float).astype(int)
+    cut = os.environ.get('TWIN_PANEL_CUTOFF')   # pin the panel to a week (the manuscript uses 2026-10-26, the end of the evaluation panel)
+    if cut:
+        p = p[p.week_start <= cut].copy()
     return p
 
 

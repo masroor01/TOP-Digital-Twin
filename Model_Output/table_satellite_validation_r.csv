@@ -1,7 +1,7 @@
 x,y,crop,r,n
-era5_tmax,modis_lst_mean,tomato,0.8601507617019314,2558
-era5_tmax,modis_lst_mean,onion,0.8303200122233497,4096
-era5_tmax,modis_lst_mean,potato,0.8655191235613288,2048
-s2_ndvi,modis_ndvi,tomato,0.7270008721200327,2368
-s2_ndvi,modis_ndvi,onion,0.7011000764123945,3833
-s2_ndvi,modis_ndvi,potato,0.7157208461398373,1894
+era5_tmax,modis_lst_mean,tomato,0.8597399473566142,2563
+era5_tmax,modis_lst_mean,onion,0.8293386417831194,4104
+era5_tmax,modis_lst_mean,potato,0.8651464993479026,2052
+s2_ndvi,modis_ndvi,tomato,0.7284215320797015,2373
+s2_ndvi,modis_ndvi,onion,0.7012470066827791,3841
+s2_ndvi,modis_ndvi,potato,0.7149701331708997,1898

@@ -1,0 +1,15 @@
+export_banned {'min': 0.0, 'median': 0.0, 'max': 1.0}
+  h= 1 markets=803 splits=7 mean=+0.00% min=+0.00 max=+0.00 moved=0.00 mono=True
+  h= 4 markets=803 splits=6 mean=-1.49% min=-1.84 max=+0.00 moved=0.95 mono=True
+  h=13 markets=803 splits=1 mean=+0.00% min=+0.00 max=+0.00 moved=0.00 mono=True
+  h=26 markets=803 splits=9 mean=-20.68% min=-27.00 max=-11.41 moved=1.00 mono=True
+mep_usd_per_tonne {'min': 0.0, 'median': 0.0, 'max': 850.0}
+  h= 1 markets=803 splits=0 mean=+0.00% min=+0.00 max=+0.00 moved=0.00 mono=True
+  h= 4 markets=803 splits=5 mean=-2.30% min=-3.40 max=-1.06 moved=1.00 mono=True
+  h=13 markets=803 splits=2 mean=-1.45% min=-1.61 max=-1.30 moved=1.00 mono=True
+  h=26 markets=803 splits=2 mean=+0.00% min=+0.00 max=+0.00 moved=0.00 mono=True
+export_duty_pct {'min': 0.0, 'median': 0.0, 'max': 40.0}
+  h= 1 markets=803 splits=0 mean=+0.00% min=+0.00 max=+0.00 moved=0.00 mono=True
+  h= 4 markets=803 splits=2 mean=-0.66% min=-0.93 max=+0.00 moved=0.74 mono=True
+  h=13 markets=803 splits=0 mean=+0.00% min=+0.00 max=+0.00 moved=0.00 mono=True
+  h=26 markets=803 splits=0 mean=+0.00% min=+0.00 max=+0.00 moved=0.00 mono=True
