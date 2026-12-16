@@ -119,11 +119,52 @@ def load_macro():
     return macro, macro_cols
 
 
+# Publication lag (audit 2026-11-10): the macro join keys on the forecast week's OWN calendar month, so a week in month m
+# sees month m's value, which is published weeks later (WPI about the 14th of m+1, IIP and trade data later still) and,
+# for monthly averages, covers days after the week. TWIN_MACRO_LAG=release shifts each series by the months below
+# (approximate release lags, rounded up so that no week sees a value before it was published); the default 'none' keeps
+# the original join, which the frozen onion forward test (Script 73) and the published tables were built with.
+# Values are current vintages either way: real-time first releases are not available.
+MACRO_RELEASE_LAG_MONTHS = {
+    'wpi_fruits_vegetables': 2, 'wpi_vegetables_total': 2, 'wpi_potato': 2, 'wpi_onion': 2, 'wpi_tomato': 2,
+    'iip_food_proc': 2, 'export_veg_usd_mn': 2, 'import_veg_usd_mn': 2, 'bank_credit_agri_cr': 2,
+    'agri_wages_rs_day': 3,
+    'crude_oil_usd_bbl': 1, 'usdinr_monthly_avg': 1, 'repo_rate_pct': 1, 'reverse_repo_pct': 1,
+    'diesel_4city_rs_litre': 1, 'lpg_nonsub_4city_rs_cyl': 1, 'diesel_delhi_per_L': 1, 'lpg_nonsub_delhi_per14kg': 1,
+}
+DEFAULT_RELEASE_LAG_MONTHS = 2   # any macro series not listed above
+
+
+def macro_lag_mode():
+    mode = os.environ.get('TWIN_MACRO_LAG', 'none').lower()
+    if mode not in ('none', 'release'):
+        raise ValueError(f"TWIN_MACRO_LAG must be 'none' or 'release', not {mode!r}")
+    return mode
+
+
+def apply_release_lags(macro, macro_cols):
+    """Shift each monthly series forward by its release lag; the calendar is extended so the last values still land."""
+    per = pd.PeriodIndex.from_fields(year=macro['year'].astype(int), month=macro['month'].astype(int), freq='M')
+    m = macro.set_index(per).sort_index()[macro_cols]
+    lags = {c: MACRO_RELEASE_LAG_MONTHS.get(c, DEFAULT_RELEASE_LAG_MONTHS) for c in macro_cols}
+    m = m.reindex(pd.period_range(m.index.min(), m.index.max() + max(lags.values()), freq='M'))
+    for c, k in lags.items():
+        m[c] = m[c].shift(k)
+    out = m.reset_index(drop=True)
+    out.insert(0, 'month', m.index.month)
+    out.insert(0, 'year', m.index.year)
+    return out
+
+
 def join_macro(df, verbose=True):
-    """Join key: (year, month). Returns (df, macro_cols)."""
+    """Join key: (year, month). Returns (df, macro_cols). TWIN_MACRO_LAG=release applies publication lags (see above)."""
     macro, macro_cols = load_macro()
     if macro is None:
         return df, []
+    if macro_lag_mode() == 'release':
+        macro = apply_release_lags(macro, macro_cols)
+        if verbose:
+            print('  [M2 macro] publication lags applied (TWIN_MACRO_LAG=release)')
     df = checked_merge(df, macro, on=['year', 'month'], how='left', label='M2 macro', verbose=verbose)
     return df, macro_cols
 
