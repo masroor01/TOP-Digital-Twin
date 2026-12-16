@@ -14,6 +14,9 @@ Claude Code access lapsed: everything below is enough to keep going on your own.
 ## 1. Environment Setup
 
 - **Python 3.14.x** (this project was built and tested on 3.14.3)
+  - The weekly cloud refresh (`.github/workflows/weekly_refresh.yml`) runs on **Python 3.12** with the same pinned
+    packages, so the production models published by its pull requests are trained under 3.12. It has run that way
+    since September 2026; move both to one version deliberately, not by accident.
 - Install dependencies:
   ```bash
   pip install -r requirements.txt
