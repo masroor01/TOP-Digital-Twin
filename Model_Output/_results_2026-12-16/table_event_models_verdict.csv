@@ -1,0 +1,7 @@
+crop,side,V_LAY,V_M0E,diff_vs_M0E,ci_lo,ci_hi,folds_LAY_beats_M0E,beats_best_naive,layers_help
+onion,crash,0.0252,0.0051,0.0201,0.0085,0.0348,5,True,True
+onion,spike,-0.897,-0.8845,-0.0126,-0.0648,0.0287,2,True,False
+potato,crash,0.0646,0.0328,0.0318,0.0102,0.0691,5,True,True
+potato,spike,0.0916,0.0933,-0.0017,-0.0157,0.0107,2,True,False
+tomato,crash,-0.4018,-0.3812,-0.0206,-0.0431,-0.0051,1,True,False
+tomato,spike,-0.5705,-0.5117,-0.0588,-0.1003,-0.024,0,True,False
