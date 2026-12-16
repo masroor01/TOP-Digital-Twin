@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Script 95 -- Does the same-month macro join flatter the layered models? (audit 2026-11-10)
+Script 96 -- Does the same-month macro join flatter the layered models? (audit 2026-11-10)
 =========================================================================================
 The macro layer is joined on the forecast week's own calendar month (panel_layers.join_macro), so a week sees values that
 were published later (WPI about two weeks after the month, IIP and trade data later still). This script trains M0, M2 and
@@ -9,8 +9,8 @@ its approximate release lag (TWIN_MACRO_LAG=release, lags in panel_layers.MACRO_
 against no-change (fold-averaged, as in Script 94).
 
 Usage (from the repository root):
-  python scripts/95_Macro_Publication_Lag_Check.py run       two Script 15 passes into Model_Output/_macro_lag_runs/ (~45 min, CPU)
-  python scripts/95_Macro_Publication_Lag_Check.py compare [panel.csv]
+  python scripts/96_Macro_Publication_Lag_Check.py run       two Script 15 passes into Model_Output/_macro_lag_runs/ (~45 min, CPU)
+  python scripts/96_Macro_Publication_Lag_Check.py compare [panel.csv]
                                                              writes Model_Output/table_macro_publication_lag_check.csv; the
                                                              no-change price is read from the panel the runs used
                                                              (default data/agmarknet_weekly/top_weekly_panel.csv)
