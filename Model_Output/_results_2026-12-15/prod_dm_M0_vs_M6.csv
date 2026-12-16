@@ -1,0 +1,13 @@
+crop,horizon_weeks,comparison,DM_stat,p_value,mean_d,n,better,significant_5pct
+onion,1,M0 vs M6 (production targets),3.2592,0.0013,0.001278,251,M6,True
+onion,4,M0 vs M6 (production targets),1.124,0.2621,0.00416,248,M6,False
+onion,13,M0 vs M6 (production targets),0.7888,0.431,0.022976,239,M6,False
+onion,26,M0 vs M6 (production targets),2.7745,0.006,0.087525,226,M6,True
+potato,1,M0 vs M6 (production targets),-4.0719,0.0001,-0.000952,251,M0,True
+potato,4,M0 vs M6 (production targets),0.8169,0.4148,0.002601,248,M6,False
+potato,13,M0 vs M6 (production targets),-0.1989,0.8425,-0.003941,239,M0,False
+potato,26,M0 vs M6 (production targets),1.2756,0.2034,0.043093,226,M6,False
+tomato,1,M0 vs M6 (production targets),-1.5758,0.1163,-0.000584,251,M0,False
+tomato,4,M0 vs M6 (production targets),0.0415,0.967,0.000328,248,M6,False
+tomato,13,M0 vs M6 (production targets),1.4319,0.1535,0.025142,239,M6,False
+tomato,26,M0 vs M6 (production targets),1.2928,0.1974,0.027609,226,M6,False

@@ -1,0 +1,13 @@
+crop,horizon_weeks,weeks,mcs90,mcs75,NC_in90,M0_in90,M6_in90,NC_in75,M0_in75,M6_in75
+onion,1,251,"NC,M6",NC,True,False,True,True,False,False
+onion,4,248,"NC,M0,M1,M6","NC,M6",True,True,True,True,False,True
+onion,13,239,"NC,M0,M1,M6","NC,M0,M1,M6",True,True,True,True,True,True
+onion,26,226,M6,M6,False,False,True,False,False,True
+potato,1,251,"NC,M0,M1",NC,True,True,False,True,False,False
+potato,4,248,"NC,M0,M1,M6","NC,M0,M1,M6",True,True,True,True,True,True
+potato,13,239,"NC,M0,M1,M6","NC,M0,M1,M6",True,True,True,True,True,True
+potato,26,226,"M0,M1,M6",M6,False,True,True,False,False,True
+tomato,1,251,"M0,M1,M6","M0,M1",False,True,True,False,True,False
+tomato,4,248,"M0,M1,M6","M0,M1,M6",False,True,True,False,True,True
+tomato,13,239,"M0,M1,M6",M6,False,True,True,False,False,True
+tomato,26,226,"M0,M1,M6",M6,False,True,True,False,False,True
