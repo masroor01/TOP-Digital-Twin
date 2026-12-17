@@ -653,3 +653,6 @@ The Section 2 tables and figures were rebuilt on the panel pinned to the week of
 ## 2026-12-16 -- Zero-shot pre-trained model (Chronos-Bolt small) on the study's folds
 `_results_2026-12-16/pretrained_comparison.py` (no fitting; `chronos-forecasting` 3.0.0, weights `amazon/chronos-bolt-small`, 191 MB, downloaded from Hugging Face) forecasts each market from its last 128 weekly log prices; `compare_pretrained.py` scores it on the identical change-target test rows (`chronos_vs_lgbm_cells.csv`). Mean skill -1.7 % against -1.0 % for price-only LightGBM and +4.0 % for the full LightGBM; ahead of no change in 4 of 12 cells. Predictions (`chronos_preds.parquet`) are git-ignored.
 
+## 2026-12-17 -- Layer attribution run (protocol docs/LAYER_ATTRIBUTION_PROTOCOL.md, merged 16 Dec before any fit)
+`_layer_attribution_2026-12-16/`: `fit_variants.py` (14 variants x 3 seeds, change target; predictions in `preds/`, git-ignored), `analyse.py` (rules as frozen), `effects_by_cell.csv`, `effects_by_year.csv`, `certified*.csv`, `summary.txt`, `input_checksums.json`, `variant_columns.json`. 10 of 72 tests passed per design; certified under both: climate and infrastructure for onion at 26 weeks only (cell-level leads, `FROZEN_LEADS_2026-12-17.md`). No layer is supported in general.
+

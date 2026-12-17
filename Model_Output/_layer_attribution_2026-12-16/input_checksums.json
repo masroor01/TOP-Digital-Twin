@@ -1,0 +1,8 @@
+{
+ "data/agmarknet_weekly/top_weekly_panel.csv": "6f0a702d0f9529c87f2d3f26c91662abfe4f0737150cc7f450559851756b0ff4",
+ "data/satellite_climate/crop_weekly_features.csv": "e40487b36be581da0e95edcc5d6d4eabe88bd25bb4bbd86b53104571e0a00a53",
+ "data/satellite_climate/zone_weekly_features.csv": "f5e476734a4d000c966856c8b59b4f7083669ed7c58c3bad14fab724014c6827",
+ "data/cmie_macro/cmie_macro_2017_2025.csv": "7bd548f93d0a63753d86a1c738fcb87e90ec0ef24536729bb24cdf53509ca555",
+ "data/rbi_dbie/rbi_dbie_macro_2017_2025.csv": "4686d2cb92708b0c041c05e067d5ac174f7c239425f8307b8b1c1fc0a21b0c45",
+ "data/ppac_macro/ppac_diesel_lpg_2017_2025.csv": "14e0a3595984f538b067f87a5badc98e7a313b27a3ee4dfa2043bf4d2e2e267c"
+}
