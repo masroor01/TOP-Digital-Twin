@@ -1,0 +1,27 @@
+         layer  cells_A  cells_B  cells_certified  crops_certified                     verdict
+      arrivals        2        2                0                0 not supported on these data
+       climate        3        1                1                1             cell-level lead
+infrastructure        2        2                1                1             cell-level lead
+         macro        0        2                0                0 not supported on these data
+        policy        1        2                0                0 not supported on these data
+     satellite        2        1                0                0 not supported on these data
+
+Onion 26 weeks, effect of each layer (skill points):
+design          layer  effect  ci90_lo  ci90_hi  years_helps    q  helps
+     A       arrivals    2.06     0.75     3.72            3 0.00  False
+     A          macro    6.40    -7.32    22.29            3 0.66  False
+     A        climate   12.68     2.53    27.23            5 0.04   True
+     A      satellite    4.73   -13.12    24.48            4 0.74  False
+     A infrastructure    8.38     4.56    12.99            5 0.00   True
+     A         policy   -1.53    -3.77     1.21            3 0.53  False
+     B       arrivals    3.08     1.62     5.04            5 0.01   True
+     B          macro   17.11     8.97    27.22            4 0.01   True
+     B        climate   27.80    16.56    43.46            4 0.01   True
+     B      satellite   -2.08    -4.32     0.41            1 0.35  False
+     B infrastructure    5.38     2.66     9.41            5 0.01   True
+     B         policy    2.66     0.99     5.12            5 0.01   True
+
+Certified cells:
+         layer  crop  horizon_weeks    A    B  certified
+       climate onion             26 True True       True
+infrastructure onion             26 True True       True
