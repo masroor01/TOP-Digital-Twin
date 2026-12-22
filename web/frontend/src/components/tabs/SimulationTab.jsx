@@ -52,7 +52,7 @@ export default function SimulationTab({ sim, crop, market, marketId, overrides, 
     },
     {
       x: [...chart.dates, ...chart.dates.slice().reverse()],
-      y: [...chart.bandUpper, ...chart.bandLower.slice().reverse()],
+      y: [...chart.bandUpper, ...chart.bandLower.slice().reverse()].map((v) => (v == null ? v : Math.max(0, v))), // a price cannot be below zero
       fill: 'toself', fillcolor: 'rgba(27,67,50,0.10)', line: { width: 0 },
       name: chart.bandKind === 'outcome' ? 'Likely range (80 % of past outcomes in similar situations)' : '±RMSE Uncertainty Range', hoverinfo: 'skip', type: 'scatter',
     },
