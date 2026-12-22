@@ -2,223 +2,355 @@
   "tomato": {
     "bank_credit_agri_cr": {
       "as_of": "2026-10-26",
-      "weeks_stale": 4
+      "weeks_stale": 7
     },
     "export_veg_usd_mn": {
       "as_of": "2026-10-26",
-      "weeks_stale": 4
+      "weeks_stale": 7
     },
     "import_veg_usd_mn": {
       "as_of": "2026-10-26",
-      "weeks_stale": 4
+      "weeks_stale": 7
     },
     "crude_oil_usd_bbl": {
       "as_of": "2026-03-30",
-      "weeks_stale": 34
+      "weeks_stale": 37
     },
     "iip_food_proc": {
       "as_of": "2026-03-30",
-      "weeks_stale": 34
+      "weeks_stale": 37
     },
     "agri_wages_rs_day": {
       "as_of": "2026-09-28",
-      "weeks_stale": 8
+      "weeks_stale": 11
+    },
+    "repo_rate_pct": {
+      "as_of": "2026-11-30",
+      "weeks_stale": 2
+    },
+    "reverse_repo_pct": {
+      "as_of": "2026-11-30",
+      "weeks_stale": 2
+    },
+    "usdinr_monthly_avg": {
+      "as_of": "2026-11-30",
+      "weeks_stale": 2
     },
     "wpi_fruits_vegetables": {
       "as_of": "2026-10-26",
-      "weeks_stale": 4
+      "weeks_stale": 7
     },
     "wpi_vegetables_total": {
       "as_of": "2026-04-27",
-      "weeks_stale": 30
+      "weeks_stale": 33
     },
     "wpi_potato": {
       "as_of": "2026-04-27",
-      "weeks_stale": 30
+      "weeks_stale": 33
     },
     "wpi_onion": {
       "as_of": "2026-10-26",
-      "weeks_stale": 4
+      "weeks_stale": 7
     },
     "wpi_tomato": {
       "as_of": "2026-10-26",
-      "weeks_stale": 4
+      "weeks_stale": 7
+    },
+    "diesel_4city_rs_litre": {
+      "as_of": "2026-11-30",
+      "weeks_stale": 2
+    },
+    "lpg_nonsub_4city_rs_cyl": {
+      "as_of": "2026-11-30",
+      "weeks_stale": 2
+    },
+    "diesel_delhi_per_L": {
+      "as_of": "2026-11-30",
+      "weeks_stale": 2
+    },
+    "lpg_nonsub_delhi_per14kg": {
+      "as_of": "2026-11-30",
+      "weeks_stale": 2
+    },
+    "era5_tmax": {
+      "as_of": "2026-12-07",
+      "weeks_stale": 1
+    },
+    "era5_tmin": {
+      "as_of": "2026-12-07",
+      "weeks_stale": 1
+    },
+    "era5_tmean": {
+      "as_of": "2026-12-07",
+      "weeks_stale": 1
+    },
+    "era5_dtr": {
+      "as_of": "2026-12-07",
+      "weeks_stale": 1
+    },
+    "era5_heat_35": {
+      "as_of": "2026-12-07",
+      "weeks_stale": 1
+    },
+    "era5_heat_38": {
+      "as_of": "2026-12-07",
+      "weeks_stale": 1
     },
     "chirps_rain_mm": {
-      "as_of": "2026-09-28",
-      "weeks_stale": 8
+      "as_of": "2026-11-30",
+      "weeks_stale": 2
     },
     "chirps_rain_max": {
-      "as_of": "2026-09-28",
-      "weeks_stale": 8
+      "as_of": "2026-11-30",
+      "weeks_stale": 2
     },
     "chirps_excess": {
-      "as_of": "2026-09-28",
-      "weeks_stale": 8
-    },
-    "chirps_rain_mm_roll4": {
-      "as_of": "2026-10-19",
-      "weeks_stale": 5
-    },
-    "chirps_rain_mm_roll8": {
-      "as_of": "2026-11-16",
-      "weeks_stale": 1
+      "as_of": "2026-11-30",
+      "weeks_stale": 2
     },
     "wage_agri_men": {
       "as_of": "2026-03-30",
-      "weeks_stale": 34
+      "weeks_stale": 37
     },
     "wage_agri_women": {
       "as_of": "2026-03-30",
-      "weeks_stale": 34
+      "weeks_stale": 37
     }
   },
   "onion": {
     "bank_credit_agri_cr": {
       "as_of": "2026-10-26",
-      "weeks_stale": 4
+      "weeks_stale": 7
     },
     "export_veg_usd_mn": {
       "as_of": "2026-10-26",
-      "weeks_stale": 4
+      "weeks_stale": 7
     },
     "import_veg_usd_mn": {
       "as_of": "2026-10-26",
-      "weeks_stale": 4
+      "weeks_stale": 7
     },
     "crude_oil_usd_bbl": {
       "as_of": "2026-03-30",
-      "weeks_stale": 34
+      "weeks_stale": 37
     },
     "iip_food_proc": {
       "as_of": "2026-03-30",
-      "weeks_stale": 34
+      "weeks_stale": 37
     },
     "agri_wages_rs_day": {
       "as_of": "2026-09-28",
-      "weeks_stale": 8
+      "weeks_stale": 11
+    },
+    "repo_rate_pct": {
+      "as_of": "2026-11-30",
+      "weeks_stale": 2
+    },
+    "reverse_repo_pct": {
+      "as_of": "2026-11-30",
+      "weeks_stale": 2
+    },
+    "usdinr_monthly_avg": {
+      "as_of": "2026-11-30",
+      "weeks_stale": 2
     },
     "wpi_fruits_vegetables": {
       "as_of": "2026-10-26",
-      "weeks_stale": 4
+      "weeks_stale": 7
     },
     "wpi_vegetables_total": {
       "as_of": "2026-04-27",
-      "weeks_stale": 30
+      "weeks_stale": 33
     },
     "wpi_potato": {
       "as_of": "2026-04-27",
-      "weeks_stale": 30
+      "weeks_stale": 33
     },
     "wpi_onion": {
       "as_of": "2026-10-26",
-      "weeks_stale": 4
+      "weeks_stale": 7
     },
     "wpi_tomato": {
       "as_of": "2026-10-26",
-      "weeks_stale": 4
+      "weeks_stale": 7
+    },
+    "diesel_4city_rs_litre": {
+      "as_of": "2026-11-30",
+      "weeks_stale": 2
+    },
+    "lpg_nonsub_4city_rs_cyl": {
+      "as_of": "2026-11-30",
+      "weeks_stale": 2
+    },
+    "diesel_delhi_per_L": {
+      "as_of": "2026-11-30",
+      "weeks_stale": 2
+    },
+    "lpg_nonsub_delhi_per14kg": {
+      "as_of": "2026-11-30",
+      "weeks_stale": 2
+    },
+    "era5_tmax": {
+      "as_of": "2026-12-07",
+      "weeks_stale": 1
+    },
+    "era5_tmin": {
+      "as_of": "2026-12-07",
+      "weeks_stale": 1
+    },
+    "era5_tmean": {
+      "as_of": "2026-12-07",
+      "weeks_stale": 1
+    },
+    "era5_dtr": {
+      "as_of": "2026-12-07",
+      "weeks_stale": 1
+    },
+    "era5_heat_35": {
+      "as_of": "2026-12-07",
+      "weeks_stale": 1
+    },
+    "era5_heat_38": {
+      "as_of": "2026-12-07",
+      "weeks_stale": 1
     },
     "chirps_rain_mm": {
-      "as_of": "2026-09-28",
-      "weeks_stale": 8
+      "as_of": "2026-11-30",
+      "weeks_stale": 2
     },
     "chirps_rain_max": {
-      "as_of": "2026-09-28",
-      "weeks_stale": 8
+      "as_of": "2026-11-30",
+      "weeks_stale": 2
     },
     "chirps_excess": {
-      "as_of": "2026-09-28",
-      "weeks_stale": 8
-    },
-    "chirps_rain_mm_roll4": {
-      "as_of": "2026-10-19",
-      "weeks_stale": 5
-    },
-    "chirps_rain_mm_roll8": {
-      "as_of": "2026-11-16",
-      "weeks_stale": 1
+      "as_of": "2026-11-30",
+      "weeks_stale": 2
     },
     "wage_agri_men": {
       "as_of": "2026-03-30",
-      "weeks_stale": 34
+      "weeks_stale": 37
     },
     "wage_agri_women": {
       "as_of": "2026-03-30",
-      "weeks_stale": 34
+      "weeks_stale": 37
     }
   },
   "potato": {
     "bank_credit_agri_cr": {
       "as_of": "2026-10-26",
-      "weeks_stale": 4
+      "weeks_stale": 7
     },
     "export_veg_usd_mn": {
       "as_of": "2026-10-26",
-      "weeks_stale": 4
+      "weeks_stale": 7
     },
     "import_veg_usd_mn": {
       "as_of": "2026-10-26",
-      "weeks_stale": 4
+      "weeks_stale": 7
     },
     "crude_oil_usd_bbl": {
       "as_of": "2026-03-30",
-      "weeks_stale": 34
+      "weeks_stale": 37
     },
     "iip_food_proc": {
       "as_of": "2026-03-30",
-      "weeks_stale": 34
+      "weeks_stale": 37
     },
     "agri_wages_rs_day": {
       "as_of": "2026-09-28",
-      "weeks_stale": 8
+      "weeks_stale": 11
+    },
+    "repo_rate_pct": {
+      "as_of": "2026-11-30",
+      "weeks_stale": 2
+    },
+    "reverse_repo_pct": {
+      "as_of": "2026-11-30",
+      "weeks_stale": 2
+    },
+    "usdinr_monthly_avg": {
+      "as_of": "2026-11-30",
+      "weeks_stale": 2
     },
     "wpi_fruits_vegetables": {
       "as_of": "2026-10-26",
-      "weeks_stale": 4
+      "weeks_stale": 7
     },
     "wpi_vegetables_total": {
       "as_of": "2026-04-27",
-      "weeks_stale": 30
+      "weeks_stale": 33
     },
     "wpi_potato": {
       "as_of": "2026-04-27",
-      "weeks_stale": 30
+      "weeks_stale": 33
     },
     "wpi_onion": {
       "as_of": "2026-10-26",
-      "weeks_stale": 4
+      "weeks_stale": 7
     },
     "wpi_tomato": {
       "as_of": "2026-10-26",
-      "weeks_stale": 4
+      "weeks_stale": 7
+    },
+    "diesel_4city_rs_litre": {
+      "as_of": "2026-11-30",
+      "weeks_stale": 2
+    },
+    "lpg_nonsub_4city_rs_cyl": {
+      "as_of": "2026-11-30",
+      "weeks_stale": 2
+    },
+    "diesel_delhi_per_L": {
+      "as_of": "2026-11-30",
+      "weeks_stale": 2
+    },
+    "lpg_nonsub_delhi_per14kg": {
+      "as_of": "2026-11-30",
+      "weeks_stale": 2
+    },
+    "era5_tmax": {
+      "as_of": "2026-12-07",
+      "weeks_stale": 1
+    },
+    "era5_tmin": {
+      "as_of": "2026-12-07",
+      "weeks_stale": 1
+    },
+    "era5_tmean": {
+      "as_of": "2026-12-07",
+      "weeks_stale": 1
+    },
+    "era5_dtr": {
+      "as_of": "2026-12-07",
+      "weeks_stale": 1
+    },
+    "era5_heat_35": {
+      "as_of": "2026-12-07",
+      "weeks_stale": 1
+    },
+    "era5_heat_38": {
+      "as_of": "2026-12-07",
+      "weeks_stale": 1
     },
     "chirps_rain_mm": {
-      "as_of": "2026-09-28",
-      "weeks_stale": 8
+      "as_of": "2026-11-30",
+      "weeks_stale": 2
     },
     "chirps_rain_max": {
-      "as_of": "2026-09-28",
-      "weeks_stale": 8
+      "as_of": "2026-11-30",
+      "weeks_stale": 2
     },
     "chirps_excess": {
-      "as_of": "2026-09-28",
-      "weeks_stale": 8
-    },
-    "chirps_rain_mm_roll4": {
-      "as_of": "2026-10-19",
-      "weeks_stale": 5
-    },
-    "chirps_rain_mm_roll8": {
-      "as_of": "2026-11-16",
-      "weeks_stale": 1
+      "as_of": "2026-11-30",
+      "weeks_stale": 2
     },
     "wage_agri_men": {
       "as_of": "2026-03-30",
-      "weeks_stale": 34
+      "weeks_stale": 37
     },
     "wage_agri_women": {
       "as_of": "2026-03-30",
-      "weeks_stale": 34
+      "weeks_stale": 37
     }
   }
 }
