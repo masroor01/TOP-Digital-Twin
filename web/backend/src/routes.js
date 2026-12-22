@@ -74,6 +74,22 @@ function buildScenario(baseRow, overrides) {
   return scenario;
 }
 
+// Plain statement of what was moved and what the model did, so the sentence never contradicts the direction of the move.
+// The stored mechanism text describes the general channel; its "{dir}" slot used to be filled with the direction of the
+// price effect, which read as the opposite of the move when a field was lowered (2026-12-22).
+function describeMove(template, before, after, effect, rng) {
+  const b = Number(before); const a = Number(after);
+  const num = (x) => String(parseFloat(Number(x).toPrecision(4)));
+  let lead = '';
+  if (Number.isFinite(b) && Number.isFinite(a) && a !== b) {
+    lead = `Moved ${a > b ? 'up' : 'down'} (${num(b)} to ${num(a)}): the model's forecast goes ${effect > 0 ? 'higher' : 'lower'} by Rs ${Math.abs(Math.round(effect)).toLocaleString('en-IN')}/quintal. `;
+    if (rng && rng.max > rng.min && Math.abs(a - b) > 0.25 * (rng.max - rng.min)) {
+      lead += 'This is a large move, so read it as a stress test: part of the response may reflect the period this value is typical of, not only the channel below. ';
+    }
+  }
+  return lead + 'General channel: ' + template.replace('{dir}', 'up or down');
+}
+
 export function buildRouter(store) {
   const router = express.Router();
   const allowedOverrides = new Set([
@@ -338,7 +354,7 @@ export function buildRouter(store) {
                 ? 'The new value lies outside the range the model was trained on, so it cannot respond. '
                 : 'The new value falls in the same decision region of the model as the baseline value. ')
               + 'This is not evidence that the lever has no real-world effect, only that the model has not learned one here.'
-            : (FEATURE_INFO[col]?.mechanism ? FEATURE_INFO[col].mechanism.replace('{dir}', direction) : null);
+            : (FEATURE_INFO[col]?.mechanism ? describeMove(FEATURE_INFO[col].mechanism, baseRow[col], scenario[col], effect, rng) : null);
           return {
             field: col,
             label: FEATURE_INFO[col]?.label || col,

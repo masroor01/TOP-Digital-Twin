@@ -63,7 +63,7 @@ export default function AttributionTab({ sim }) {
               <th className="py-2 pr-3">Field</th>
               <th className="py-2 pr-3">Before</th>
               <th className="py-2 pr-3">After</th>
-              <th className="py-2 pr-3">Isolated Effect</th>
+              <th className="py-2 pr-3">Isolated Effect (Rs/quintal)</th>
               <th className="py-2">Mechanism</th>
             </tr>
           </thead>
