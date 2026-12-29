@@ -152,7 +152,7 @@ export function predict_potato_26w(input) {
                                 }
                             } else {
                                 if (input[16] <= -0.9102361341693123) {
-                                    if (input[0] > 6.4347406860469265) {
+                                    if (input[0] > 6.434740686046927) {
                                         var0 = 0.034466827212606674;
                                     } else {
                                         var0 = 0.04700322180052628;
@@ -221,7 +221,7 @@ export function predict_potato_26w(input) {
                             }
                         }
                     } else {
-                        if (input[11] > 6.322074561668942) {
+                        if (input[11] > 6.322074561668943) {
                             var0 = 0.004090502245856699;
                         } else {
                             var0 = 0.02314091964639768;
@@ -231,7 +231,7 @@ export function predict_potato_26w(input) {
                     if (input[0] > 7.396900240973404) {
                         var0 = -0.009834453995275425;
                     } else {
-                        if (input[0] > 6.347076769751233) {
+                        if (input[0] > 6.347076769751234) {
                             if (input[7] > 7.0909278637797675) {
                                 var0 = 0.027540958762938515;
                             } else {
@@ -435,7 +435,7 @@ export function predict_potato_26w(input) {
                             }
                         } else {
                             if (input[68] > 0.5628176695984158) {
-                                if (input[6] > 6.508811473615767) {
+                                if (input[6] > 6.508811473615768) {
                                     if (input[7] > 6.5943886767251545) {
                                         var0 = 0.005733989680654323;
                                     } else {
